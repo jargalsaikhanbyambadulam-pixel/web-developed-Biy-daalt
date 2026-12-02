@@ -21,11 +21,11 @@
 
         <nav class="nav-links" aria-label="Үндсэн цэс">
           <a href="#hero" class="nav-a is-active">🏠 Нүүр</a>
-          <a href="#products" class="nav-a">🛒 Бүтээгдэхүүн ▾</a>
+          <a href="#products" class="nav-a">🛒 Бүтээгдэхүүн</a>
           <a href="#articles" class="nav-a">📄 Нийтлэл</a>
           <a href="#about" class="nav-a">👥 Бидний тухай</a>
           <a href="#order-section" class="nav-a nav-cta">📋 Захиалга өгөх</a>
-          <a href="#contact" class="nav-a">📞 Холбоо барих</a>
+          <a href="#contact" class="nav-a">📍 Байршил & Холбоо</a>
         </nav>
 
         <button
@@ -53,7 +53,7 @@
           </p>
           <div class="hero-actions">
             <a href="#products" class="btn-white">🛒 Бүтээгдэхүүн үзэх →</a>
-            <a href="#contact" class="btn-outline">📞 Холбоо барих</a>
+            <a href="#contact" class="btn-outline">📍 Байршил харах</a>
           </div>
         </div>
 
@@ -107,13 +107,13 @@
       </div>
     </section>
 
-    <!-- БҮТЭЭГДЭХҮҮНИЙ ХЭСЭГ (ҮНЭТЭЙ КАРТУУД) -->
+    <!-- БҮТЭЭГДЭХҮҮНИЙ ХЭСЭГ (3D ЭРГЭДЭГ КАРТУУД) -->
     <main id="products" class="products-wrap">
       <div class="products-head">
         <div>
-          <span class="badge-pill">БҮТЭЭГДЭХҮҮН</span>
+          <span class="badge-pill">3D БҮТЭЭГДЭХҮҮНИЙ ЦОМОГ</span>
           <h2>Манай бүтээгдэхүүнүүд</h2>
-          <p>БНСУ-д үйлдвэрлэсэн Winix, WaterCare, AppleBidet брэндийн шилдэг бүтээгдэхүүнүүд</p>
+          <p>Карт дээр хулганаа аваачих эсвэл дарж ар талын дэлгэрэнгүй тайлбарыг харна уу</p>
         </div>
 
         <div class="category-tabs" role="group" aria-label="Ангилал шүүх">
@@ -126,186 +126,300 @@
       </div>
 
       <div class="product-cards-grid">
+        <!-- Карт 1 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="air"
           data-order-type="Агаар цэвэршүүлэгч"
           data-title="Вирус вашер агаар цэвэршүүлэгч"
           data-price="1,450,000₮"
           data-desc="99.97% цэвэршүүлэлт, вирус ариутгах, мөөгөнцөр устгах, чийгшүүлэх болон үнэргүйжүүлэх үйлдэлтэй."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0284c7?text=Virus+Washer" alt="Вирус вашер агаар цэвэршүүлэгч" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">АГААР ЦЭВЭРШҮҮЛЭГЧ</span>
-            <h3>Вирус вашер агаар цэвэршүүлэгч</h3>
-            <p>99.97% цэвэршүүлэлт, вирус ариутгах болон чийгшүүлэх үйлдэлтэй.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">1,450,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <!-- УРД ТАЛ -->
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/e0f2fe/0284c7?text=Virus+Washer" alt="Вирус вашер агаар цэвэршүүлэгч" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">АГААР ЦЭВЭРШҮҮЛЭГЧ</span>
+                <h3>Вирус вашер агаар цэвэршүүлэгч</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">1,450,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <!-- АР ТАЛ -->
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>Вирус вашер агаар цэвэршүүлэгч</h3>
+              <p>99.97% цэвэршүүлэлт, вирус ариутгах, мөөгөнцөр устгах, чийгшүүлэх болон үнэргүйжүүлэх үйлдэлтэй.</p>
+              <strong class="back-price">1,450,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Агаар цэвэршүүлэгч">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 2 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="purifier"
           data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
           data-title="DWP-220"
           data-price="1,210,000₮"
           data-desc="1 цоргоор халуун, хүйтэн, бүлээн ус авах боломжтой, товч системтэй загвар. Хэмжээ: 22x46x48см, Багтаамж: халуун 1.5л, хүйтэн 3.8л."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0369a1?text=DWP-220" alt="DWP-220 ус цэвэршүүлэгч" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
-            <h3>DWP-220</h3>
-            <p>Халуун, хүйтэн, бүлээн усны сонголттой, товч системтэй загвар.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">1,210,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/ccfbf1/0d9488?text=DWP-220" alt="DWP-220 ус цэвэршүүлэгч" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
+                <h3>DWP-220</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">1,210,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>DWP-220</h3>
+              <p>1 цоргоор халуун, хүйтэн, бүлээн ус авах боломжтой, товч системтэй загвар. Хэмжээ: 22x46x48см, Багтаамж: халуун 1.5л, хүйтэн 3.8л.</p>
+              <strong class="back-price">1,210,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Ус цэвэршүүлэгч төхөөрөмж">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 3 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="bidet"
           data-order-type="Бүрэн автомат бидэ суултуур"
-          data-title="APPLEBIDET AB-K3814NF бүрэн автомат суултуур"
+          data-title="APPLEBIDET AB-K3814NF"
           data-price="890,000₮"
           data-desc="44.2см өргөн, 16см өндөр, 51.5см гүн бүхий орчин үеийн бүрэн автомат бидэ суултуур."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0ea5e9?text=AppleBidet" alt="APPLEBIDET AB-K3814NF" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
-            <h3>APPLEBIDET AB-K3814NF бүрэн автомат суултуур</h3>
-            <p>44.2см өргөн, 16см өндөр, 51.5см гүн бүхий орчин үеийн автомат суултуур.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">890,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/e0e7ff/4f46e5?text=AppleBidet" alt="APPLEBIDET AB-K3814NF" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
+                <h3>APPLEBIDET AB-K3814NF</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">890,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>APPLEBIDET AB-K3814NF</h3>
+              <p>44.2см өргөн, 16см өндөр, 51.5см гүн бүхий орчин үеийн бүрэн автомат бидэ суултуур. Зэвэрдэггүй ган хошуу, халаалттай суудалтай.</p>
+              <strong class="back-price">890,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Бүрэн автомат бидэ суултуур">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 4 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="filter"
           data-order-type="Шүүлтүүр солих / суурилуулах"
           data-title="Цорогт ус цэвэршүүлэгч"
           data-price="360,000₮"
           data-desc="Олон шатлалт шүүлтүүрээр усыг гүн цэвэршүүлж, зэв болон бохирдлыг шүүнэ."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0284c7?text=Water+Filter" alt="Цорогт ус цэвэршүүлэгч" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">ШҮҮЛТҮҮР</span>
-            <h3>Цорогт ус цэвэршүүлэгч</h3>
-            <p>Олон шатлалт шүүлтүүрээр усыг гүн цэвэршүүлж, зэв болон бохирдлыг шүүнэ.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">360,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/cffafe/0891b2?text=Water+Filter" alt="Цорогт ус цэвэршүүлэгч" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">ШҮҮЛТҮҮР</span>
+                <h3>Цорогт ус цэвэршүүлэгч</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">360,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>Цорогт ус цэвэршүүлэгч</h3>
+              <p>Олон шатлалт шүүлтүүрээр усыг гүн цэвэршүүлж, зэв, хлор болон механик бохирдлыг 100% шүүнэ.</p>
+              <strong class="back-price">360,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Шүүлтүүр солих / суурилуулах">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 5 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="purifier"
           data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
           data-title="WaterCare DWP-817S"
           data-price="1,680,000₮"
           data-desc="Халуун 2л, хүйтэн 3.8л багтаамжтай, 30x36.5x111.5см хэмжээтэй цэвэр усны төхөөрөмж."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0369a1?text=DWP-817S" alt="WaterCare DWP-817S" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
-            <h3>WaterCare DWP-817S</h3>
-            <p>Халуун 2л, хүйтэн 3.8л багтаамжтай, загварлаг босоо ус цэвэршүүлэгч.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">1,680,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/e0f2fe/0369a1?text=DWP-817S" alt="WaterCare DWP-817S" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
+                <h3>WaterCare DWP-817S</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">1,680,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>WaterCare DWP-817S</h3>
+              <p>Халуун 2л, хүйтэн 3.8л багтаамжтай, 30x36.5x111.5см хэмжээтэй оффис болон гэрт тохиромжтой босоо загвар.</p>
+              <strong class="back-price">1,680,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Ус цэвэршүүлэгч төхөөрөмж">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 6 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="filter"
           data-order-type="Шүүлтүүр солих / суурилуулах"
-          data-title="Угаалгын машин, кофены машины шүүлтүүр"
+          data-title="Угаалгын машины усны шүүлтүүр"
           data-price="95,000₮"
           data-desc="Төвийн шугамаас ирэх зэв, механик хольц болон шохойжилтоос хамгаална."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0284c7?text=Inline+Filter" alt="Угаалгын машины шүүлтүүр" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">ШҮҮЛТҮҮР</span>
-            <h3>Угаалгын машины усны шүүлтүүр</h3>
-            <p>Зэв болон механик хольцоос хамгаалж, төхөөрөмжийн ашиглалтыг уртасгана.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">95,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/ccfbf1/0f766e?text=Inline+Filter" alt="Угаалгын машины шүүлтүүр" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">ШҮҮЛТҮҮР</span>
+                <h3>Угаалгын машины усны шүүлтүүр</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">95,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>Угаалгын машины шүүлтүүр</h3>
+              <p>Төвийн шугамаас ирэх зэв, механик хольц болон шохойжилтоос хамгаалж, төхөөрөмжийн насжилтыг уртасгана.</p>
+              <strong class="back-price">95,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Шүүлтүүр солих / суурилуулах">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 7 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="bidet"
           data-order-type="Бүрэн автомат бидэ суултуур"
           data-title="APPLEBIDET AB-K9833"
           data-price="1,120,000₮"
           data-desc="Усны температур, суултуурын халаалт болон угаах горимын ухаалаг тохиргоотой."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0ea5e9?text=AB-K9833" alt="APPLEBIDET AB-K9833" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
-            <h3>APPLEBIDET AB-K9833</h3>
-            <p>Халаалт, угаах болон хатаах горимтой орчин үеийн автомат суултуур.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">1,120,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/e0e7ff/4338ca?text=AB-K9833" alt="APPLEBIDET AB-K9833" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
+                <h3>APPLEBIDET AB-K9833</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">1,120,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>APPLEBIDET AB-K9833</h3>
+              <p>Усны температур, суултуурын халаалт болон хатаах горимын ухаалаг мэдрэгчтэй, эрчим хүчний хэмнэлттэй загвар.</p>
+              <strong class="back-price">1,120,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Бүрэн автомат бидэ суултуур">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
 
+        <!-- Карт 8 -->
         <article
-          class="prod-card"
+          class="prod-card flip-card"
           data-category="purifier"
           data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
           data-title="Winix PQ-1000 / PQ-1000s"
           data-price="1,540,000₮"
           data-desc="Өрхийн болон албан тасалгааны хэрэглээнд тохиромжтой, найдвартай ажиллагаатай загвар."
         >
-          <div class="prod-img-box">
-            <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-            <img src="https://placehold.co/600x420/f8fafc/0369a1?text=Winix+PQ-1000" alt="Winix PQ-1000" />
-          </div>
-          <div class="prod-content">
-            <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
-            <h3>Winix PQ-1000; PQ-1000s</h3>
-            <p>Цэвэр усны багтаамж болон энгийн удирдлагатай найдвартай загвар.</p>
-            <div class="prod-price-row">
-              <strong class="prod-price">1,540,000₮</strong>
-              <button type="button" class="prod-more">Дэлгэрэнгүй →</button>
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="prod-img-box">
+                <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
+                <img src="https://placehold.co/600x420/cffafe/0e7490?text=Winix+PQ-1000" alt="Winix PQ-1000" />
+              </div>
+              <div class="prod-content">
+                <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
+                <h3>Winix PQ-1000; PQ-1000s</h3>
+                <div class="prod-price-row">
+                  <strong class="prod-price">1,540,000₮</strong>
+                  <span class="flip-hint">Эргүүлэх ↻</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <span class="back-badge">ДЭЛГЭРЭНГҮЙ ТАЙЛБАР</span>
+              <h3>Winix PQ-1000; PQ-1000s</h3>
+              <p>Өрхийн болон албан тасалгааны хэрэглээнд тохиромжтой, 4 шатлалт шүүлтүүртэй, найдвартай ажиллагаатай загвар.</p>
+              <strong class="back-price">1,540,000₮</strong>
+              <div class="back-actions">
+                <a href="#order-section" class="btn-back-order" data-select-type="Ус цэвэршүүлэгч төхөөрөмж">Захиалах</a>
+                <button type="button" class="btn-back-flip">Буцах ↺</button>
+              </div>
             </div>
           </div>
         </article>
@@ -380,17 +494,53 @@
       </div>
     </section>
 
-    <!-- ХОЛБОО БАРИХ -->
+    <!-- БАЙРШИЛ БА ХОЛБОО БАРИХ -->
     <section id="contact" class="contact-band">
       <div class="contact-grid">
         <div>
-          <span class="contact-pill">ХОЛБОО БАРИХ</span>
+          <span class="contact-pill">БАЙРШИЛ & ХОЛБОО БАРИХ</span>
           <h2>Бидэнтэй холбогдоорой</h2>
           <p class="contact-text">
             Бүтээгдэхүүн, үнэ болон суурилуулалтын талаар асуух зүйл байвал бидэнтэй холбогдоорой.
           </p>
           <p class="contact-info">📞 Утас: 99186600 · 94956618</p>
           <p class="contact-info">📍 Хаяг: ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</p>
+
+          <!-- БАЙРШИЛ ЗААГЧ ХЭСЭГ (LOCATION) -->
+          <div class="location-card">
+            <div class="loc-header">
+              <div>
+                <strong>🗺️ Оффис ба Showroom байршил</strong>
+                <small>Цэнгэлдэх хотхон, 207-р байр</small>
+              </div>
+              <button type="button" id="detectLocationBtn" class="btn-loc">
+                📍 Миний байршлыг заах
+              </button>
+            </div>
+
+            <div class="map-frame-wrap">
+              <iframe
+                id="storeMap"
+                title="Билэг ус байршил - Цэнгэлдэх хотхон"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=106.9045%2C47.8990%2C106.9215%2C47.9080&amp;layer=mapnik&amp;marker=47.9035%2C106.9130"
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <div class="loc-footer">
+              <p id="userLocationInfo" class="loc-status">
+                Таны байршил: Тодорхойлоогүй байна (товч дарж зайг хэмжинэ үү)
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=47.9035,106.9130"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-ext-link"
+              >
+                Google Maps-ээр нээх ↗
+              </a>
+            </div>
+          </div>
         </div>
 
         <div class="form-panel contact-form-box">
@@ -427,23 +577,12 @@
 
     <!-- БАРУУН ДООД ↑ ТОВЧ -->
     <a href="#hero" class="up-fab" aria-label="Дээш буцах">↑</a>
-
-    <!-- ДЭЛГЭРЭНГҮЙ MODAL -->
-    <div id="infoModal" class="modal-overlay" hidden>
-      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-        <button type="button" id="closeInfoModal" class="modal-x" aria-label="Хаах">✕</button>
-        <span id="mCat" class="prod-cat">АНГИЛАЛ</span>
-        <h3 id="mTitle">Бүтээгдэхүүн</h3>
-        <strong id="mPrice" class="prod-price">0₮</strong>
-        <p id="mDesc">Тайлбар</p>
-        <a href="#order-section" id="mOrderLink" class="btn-primary">Захиалга өгөх →</a>
-      </div>
-    </div>
   </div>
 
   <script src="js/lab9-experiments.js"></script>
   <script src="js/algoritm.js"></script>
   <script src="js/validators.js"></script>
   <script src="js/app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
