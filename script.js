@@ -1,99 +1,149 @@
-(() => {
-  const THEME_KEY = "bileg_theme";
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Dark Mode
+  const themeToggle = document.getElementById("themeToggle");
+  const darkLabel = themeToggle?.querySelector(".dark-label");
+  themeToggle?.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    if (darkLabel) darkLabel.textContent = isDark ? "Light" : "Dark";
+  });
 
-  const syncThemeUI = (isDark) => {
-    document.body.classList.toggle("dark-mode", isDark);
-    const toggleBtn = document.getElementById("themeToggle");
-    if (toggleBtn) {
-      toggleBtn.setAttribute("aria-pressed", String(isDark));
-      const icon = toggleBtn.querySelector(".theme-icon");
-      const label = toggleBtn.querySelector(".theme-label");
-      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-      if (label) label.textContent = isDark ? "Light Mode" : "Dark Mode";
-    }
-  };
-
-  try {
-    if (localStorage.getItem(THEME_KEY) === "dark") {
-      syncThemeUI(true);
-    }
-  } catch (_) {}
-
-  document.addEventListener("click", (event) => {
-    // 1. Dark Mode товч (#themeToggle эсвэл .pill-toggle)
-    const themeBtn = event.target.closest("#themeToggle, .pill-toggle");
-    if (themeBtn) {
-      event.preventDefault();
-      const nextDark = !document.body.classList.contains("dark-mode");
-      syncThemeUI(nextDark);
-      try {
-        localStorage.setItem(THEME_KEY, nextDark ? "dark" : "light");
-      } catch (_) {}
-      return;
-    }
-
-    // 2. Ангиллын шүүлтүүр (.filter-pill эсвэл .cat-pill)
-    const filterBtn = event.target.closest(".filter-pill, .cat-pill");
-    if (filterBtn) {
-      const selectedCat = filterBtn.dataset.category || "all";
-      const allFilterBtns = document.querySelectorAll(".filter-pill, .cat-pill");
-      allFilterBtns.forEach((btn) => btn.classList.remove("is-active"));
-      filterBtn.classList.add("is-active");
-
-      const cards = document.querySelectorAll(".item-card, .product-card");
+  // 2. Ангилал шүүх
+  const tabs = document.querySelectorAll(".cat-tab");
+  const cards = document.querySelectorAll(".prod-card");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      const category = tab.dataset.category;
       cards.forEach((card) => {
-        const cardCat = card.dataset.category || "";
-        const isMatch = selectedCat === "all" || cardCat === selectedCat;
-        card.classList.toggle("is-hidden", !isMatch);
+        const match = category === "all" || card.dataset.category === category;
+        card.classList.toggle("is-hidden", !match);
       });
-      return;
-    }
+    });
+  });
 
-    // 3. Зүрх / Хадгалах товч (.wish-btn)
-    const wishBtn = event.target.closest(".wish-btn");
-    if (wishBtn) {
-      event.preventDefault();
-      const liked = wishBtn.classList.toggle("is-liked");
-      wishBtn.textContent = liked ? "♥" : "♡";
-      wishBtn.style.color = liked ? "#ef4444" : "";
-      return;
-    }
-
-    // 4. "Дэлгэрэнгүй →" дарахад захиалгын төрөл автоматаар сонгох
-    const detailLink = event.target.closest(".select-product-link");
-    if (detailLink) {
-      const card = detailLink.closest(".item-card, .product-card");
-      const orderTypeEl = document.getElementById("orderType");
-      if (card && orderTypeEl && card.dataset.orderType) {
-        orderTypeEl.value = card.dataset.orderType;
+  // 3. 3D Flip Card (дарж эргүүлэх, Буцах товч ба Захиалах товч)
+  const orderTypeSelect = document.getElementById("orderType");
+  document.querySelectorAll(".flip-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".fav-btn") || e.target.closest(".btn-back-order")) return;
+      if (e.target.closest(".btn-back-flip")) {
+        card.classList.remove("is-flipped");
+        return;
       }
-    }
+      card.classList.toggle("is-flipped");
+    });
   });
 
-  // 5. Хэрэв хуудсанд orderForm / contactForm байвал алдаагүй ажиллуулах
-  document.addEventListener("DOMContentLoaded", () => {
-    const orderForm = document.getElementById("orderForm");
-    if (orderForm) {
-      orderForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("orderFeedback");
-        if (fb) {
-          fb.textContent = "Таны захиалгын мэдээлэл хүлээн авагдлаа.";
-          fb.className = "form-feedback success";
-        }
-      });
-    }
-
-    const contactForm = document.getElementById("contactForm");
-    if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("contactFeedback");
-        if (fb) {
-          fb.textContent = "Таны мессеж амжилттай илгээгдлээ.";
-          fb.className = "form-feedback success";
-        }
-      });
-    }
+  document.querySelectorAll(".btn-back-order").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (orderTypeSelect && btn.dataset.selectType) {
+        orderTypeSelect.value = btn.dataset.selectType;
+      }
+    });
   });
-})();
+
+  // 4. Зүрх дарах (Favorite)
+  document.querySelectorAll(".fav-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const liked = btn.classList.toggle("is-liked");
+      btn.textContent = liked ? "♥" : "♡";
+    });
+  });
+
+  // 5. Байршил заагч (Geolocation + Зай тооцох)
+  const detectBtn = document.getElementById("detectLocationBtn");
+  const locInfo = document.getElementById("userLocationInfo");
+  const storeMap = document.getElementById("storeMap");
+  const STORE_LAT = 47.9035;
+  const STORE_LON = 106.9130;
+
+  function calcDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2);
+  }
+
+  detectBtn?.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      if (locInfo) locInfo.textContent = "Таны хөтөч байршил тодорхойлохыг дэмжихгүй байна.";
+      return;
+    }
+    if (locInfo) locInfo.textContent = "Таны байршлыг тодорхойлж байна...";
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const dist = calcDistanceKm(latitude, longitude, STORE_LAT, STORE_LON);
+        if (locInfo) {
+          locInfo.textContent = `📍 Таны байршил: ${latitude.toFixed(4)}, ${longitude.toFixed(4)} • Манай оффисоос ~${dist} км зайтай`;
+        }
+        if (storeMap) {
+          const minLon = Math.min(longitude, STORE_LON) - 0.01;
+          const maxLon = Math.max(longitude, STORE_LON) + 0.01;
+          const minLat = Math.min(latitude, STORE_LAT) - 0.01;
+          const maxLat = Math.max(latitude, STORE_LAT) + 0.01;
+          storeMap.src = `https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=mapnik&marker=${latitude}%2C${longitude}`;
+        }
+      },
+      () => {
+        if (locInfo) {
+          locInfo.textContent = "Байршил авах зөвшөөрөл хаалттай байна. Хөтчийн Location тохиргоог нээнэ үү.";
+        }
+      }
+    );
+  });
+
+  // 6. Захиалга ба Мессеж формын шалгалт
+  const orderForm = document.getElementById("orderForm");
+  const orderFeedback = document.getElementById("orderFeedback");
+  orderForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("orderName")?.value.trim();
+    const phone = document.getElementById("orderPhone")?.value.trim();
+    const type = document.getElementById("orderType")?.value;
+    if (!name || !phone || !type) {
+      if (orderFeedback) {
+        orderFeedback.textContent = "Нэр, утас болон захиалгын төрлийг бөглөнө үү.";
+        orderFeedback.className = "form-note err";
+      }
+      return;
+    }
+    if (orderFeedback) {
+      orderFeedback.textContent = "Захиалга амжилттай илгээгдлээ! Бид удахгүй холбогдоно.";
+      orderFeedback.className = "form-note ok";
+    }
+    orderForm.reset();
+  });
+
+  const contactForm = document.getElementById("contactForm");
+  const contactFeedback = document.getElementById("contactFeedback");
+  contactForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName")?.value.trim();
+    const phone = document.getElementById("contactPhone")?.value.trim();
+    const email = document.getElementById("contactEmail")?.value.trim();
+    const msg = document.getElementById("contactMessage")?.value.trim();
+    if (!name || !phone || !email || !msg) {
+      if (contactFeedback) {
+        contactFeedback.textContent = "Шаардлагатай бүх талбарыг бөглөнө үү.";
+        contactFeedback.className = "form-note err";
+      }
+      return;
+    }
+    if (contactFeedback) {
+      contactFeedback.textContent = "Таны мессеж амжилттай илгээгдлээ.";
+      contactFeedback.className = "form-note ok";
+    }
+    contactForm.reset();
+  });
+});

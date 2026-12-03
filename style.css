@@ -588,14 +588,19 @@ body.dark-mode .flip-back {
 
 .prod-img-box {
   position: relative;
-  height: 195px;
-  background: var(--bg-soft);
+  height: 205px;
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .prod-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
 .fav-btn {
