@@ -1,0 +1,49 @@
+[
+    {
+        "id": 1,
+        "title": "Усны дусал",
+        "description": "Цэвэр усны макро зураг",
+        "tags": [
+            "water",
+            "nature"
+        ],
+        "category": "water",
+        "likes": 6,
+        "liked": true
+    },
+    {
+        "id": 2,
+        "title": "Хөвдтэй чулуу",
+        "description": "Голын эрэг орчим",
+        "tags": [
+            "river",
+            "stone"
+        ],
+        "category": "nature",
+        "likes": 8,
+        "liked": false
+    },
+    {
+        "id": 3,
+        "title": "Цэнгэг горхи",
+        "description": "Уулын горхины урсгал",
+        "tags": [
+            "water",
+            "mountain"
+        ],
+        "category": "water",
+        "likes": 12,
+        "liked": true
+    },
+    {
+        "id": 4,
+        "title": "HTTP Тест Зураг",
+        "description": "",
+        "tags": [
+            "http"
+        ],
+        "category": "general",
+        "likes": 0,
+        "liked": false
+    }
+]
