@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Dark Mode
+  // 1. Dark / Light Mode (CSS-тэйгээ яг нэг нэртэй байлгаарай)
   const themeToggle = document.getElementById("themeToggle");
   const darkLabel = themeToggle?.querySelector(".dark-label");
   themeToggle?.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("dark-mode");
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-    if (darkLabel) darkLabel.textContent = isDark ? "Light" : "Dark";
+    const isLight = document.body.classList.toggle("light-mode");
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    if (darkLabel) darkLabel.textContent = isLight ? "Dark" : "Light";
   });
 
   // 2. Ангилал шүүх
@@ -108,16 +108,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderFeedback = document.getElementById("orderFeedback");
   orderForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("orderName")?.value.trim();
-    const phone = document.getElementById("orderPhone")?.value.trim();
-    const type = document.getElementById("orderType")?.value;
-    if (!name || !phone || !type) {
+    const nameRaw = document.getElementById("orderName")?.value ?? "";
+    const phone = document.getElementById("orderPhone")?.value.trim() ?? "";
+    const type = document.getElementById("orderType")?.value ?? "";
+
+    const nameCheck = typeof validateName === "function"
+      ? validateName(nameRaw)
+      : { valid: nameRaw.trim().length >= 2, message: "Нэрээ зөв оруулна уу." };
+
+    if (!nameCheck.valid || !phone || !type) {
       if (orderFeedback) {
-        orderFeedback.textContent = "Нэр, утас болон захиалгын төрлийг бөглөнө үү.";
+        orderFeedback.textContent = !nameCheck.valid
+          ? nameCheck.message
+          : "Нэр, утас болон захиалгын төрлийг бөглөнө үү.";
         orderFeedback.className = "form-note err";
       }
       return;
     }
+
     if (orderFeedback) {
       orderFeedback.textContent = "Захиалга амжилттай илгээгдлээ! Бид удахгүй холбогдоно.";
       orderFeedback.className = "form-note ok";
@@ -129,17 +137,37 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactFeedback = document.getElementById("contactFeedback");
   contactForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("contactName")?.value.trim();
-    const phone = document.getElementById("contactPhone")?.value.trim();
-    const email = document.getElementById("contactEmail")?.value.trim();
-    const msg = document.getElementById("contactMessage")?.value.trim();
-    if (!name || !phone || !email || !msg) {
+    const nameRaw = document.getElementById("contactName")?.value ?? "";
+    const phone = document.getElementById("contactPhone")?.value.trim() ?? "";
+    const emailRaw = document.getElementById("contactEmail")?.value ?? "";
+    const msgRaw = document.getElementById("contactMessage")?.value ?? "";
+
+    const nameCheck = typeof validateName === "function"
+      ? validateName(nameRaw)
+      : { valid: Boolean(nameRaw.trim()), message: "Нэрээ оруулна уу." };
+    const emailCheck = typeof validateEmail === "function"
+      ? validateEmail(emailRaw)
+      : { valid: Boolean(emailRaw.trim()), message: "И-мэйлээ зөв оруулна уу." };
+    const msgCheck = typeof validateMessage === "function"
+      ? validateMessage(msgRaw)
+      : { valid: Boolean(msgRaw.trim()), message: "Мессежээ оруулна уу." };
+
+    if (!nameCheck.valid || !phone || !emailCheck.valid || !msgCheck.valid) {
+      const firstErr = !nameCheck.valid
+        ? nameCheck.message
+        : !phone
+          ? "Утасны дугаараа оруулна уу."
+          : !emailCheck.valid
+            ? emailCheck.message
+            : msgCheck.message;
+
       if (contactFeedback) {
-        contactFeedback.textContent = "Шаардлагатай бүх талбарыг бөглөнө үү.";
+        contactFeedback.textContent = firstErr;
         contactFeedback.className = "form-note err";
       }
       return;
     }
+
     if (contactFeedback) {
       contactFeedback.textContent = "Таны мессеж амжилттай илгээгдлээ.";
       contactFeedback.className = "form-note ok";

@@ -831,3 +831,11 @@ img {
   box-shadow: 0 10px 24px rgba(168, 85, 247, 0.45);
   z-index: 50;
 }
+.prod-card.is-hidden {
+  display: none;
+}
+
+.fav-btn.is-liked {
+  color: #f472b6;
+  border-color: #f472b6;
+}
