@@ -434,10 +434,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const openFilterPage = (email) => {
+  const openFilterPage = (email, name = "") => {
     const cleanEmail = email.trim();
     sessionStorage.setItem("biligUserEmail", cleanEmail);
     localStorage.setItem("biligLastUser", cleanEmail);
+    if (name.trim()) {
+      sessionStorage.setItem("biligUserName", name.trim());
+      localStorage.setItem("biligLastUserName", name.trim());
+    }
     const targetUrl = `filter.html?user=${encodeURIComponent(cleanEmail)}`;
     const popup = window.open(targetUrl, "_blank", "noopener,noreferrer");
     if (!popup) {
@@ -512,6 +516,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const foundUser = getUsers().find(
+      (u) => u.email.toLowerCase() === emailRaw.trim().toLowerCase()
+    );
     showFeedback(
       loginFeedbackEl,
       "Амжилттай нэвтэрлээ! Шүүлтүүрийн цонх руу орж байна...",
@@ -519,7 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     loginFormEl.reset();
     setLoginOpen(false);
-    openFilterPage(emailRaw);
+    openFilterPage(emailRaw, foundUser?.name || "");
   });
 
   const modalLoginForm = document.getElementById("modalLoginForm");
@@ -549,6 +556,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const foundUser = getUsers().find(
+      (u) => u.email.toLowerCase() === emailRaw.trim().toLowerCase()
+    );
     showFeedback(
       modalLoginFeedback,
       "Амжилттай нэвтэрлээ! Шүүлтүүрийн цонх руу орж байна...",
@@ -556,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     modalLoginForm.reset();
     setLoginOpen(false);
-    openFilterPage(emailRaw);
+    openFilterPage(emailRaw, foundUser?.name || "");
   });
 
   registerFormEl?.addEventListener("submit", (e) => {
@@ -605,10 +615,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const cleanName = nameEl.value.trim();
     const cleanEmail = emailEl.value.trim();
     const users = getUsers().filter((u) => u.email.toLowerCase() !== cleanEmail.toLowerCase());
     users.push({
-      name: nameEl.value.trim(),
+      name: cleanName,
       phone: phoneVal,
       email: cleanEmail,
       password: passEl.value,
@@ -622,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
       false
     );
     registerFormEl.reset();
-    openFilterPage(cleanEmail);
+    openFilterPage(cleanEmail, cleanName);
   });
 
   renderFilters();
