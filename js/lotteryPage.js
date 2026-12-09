@@ -17,17 +17,26 @@ const createEl = (tag) => {
   };
 };
 
+const setAttrSafe = (el, attr, value) => {
+  if (!el) return;
+  if (typeof el.setAttribute === "function") {
+    el.setAttribute(attr, String(value));
+  } else {
+    el[attr] = String(value);
+  }
+};
+
 export const setBusy = (isBusy, { submitBtn, cancelBtn, inputEl } = {}) => {
   const busy = Boolean(isBusy);
   if (submitBtn) {
     submitBtn.disabled = busy;
-    submitBtn.setAttribute("aria-busy", String(busy));
+    setAttrSafe(submitBtn, "aria-busy", busy);
   }
   if (cancelBtn) {
     cancelBtn.disabled = !busy;
   }
   if (inputEl) {
-    inputEl.setAttribute("aria-disabled", String(busy));
+    setAttrSafe(inputEl, "aria-disabled", busy);
   }
 };
 
