@@ -474,4 +474,56 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderFilters();
+
+   renderFilters();
+
+  const activeLoginForm =
+    document.getElementById("loginForm") || document.getElementById("modalLoginForm");
+  const activeLoginFeedback =
+    document.getElementById("loginFeedback") || document.getElementById("modalLoginFeedback");
+
+  activeLoginForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const emailEl =
+      document.getElementById("loginEmail") || document.getElementById("modalLoginEmail");
+    const passEl =
+      document.getElementById("loginPassword") || document.getElementById("modalLoginPassword");
+
+    const emailRaw = emailEl?.value ?? "";
+    const passRaw = passEl?.value ?? "";
+
+    const emailRes = checkEmail(emailRaw);
+    const passRes = checkPassword(passRaw);
+
+    markField(emailEl, !emailRes.valid);
+    markField(passEl, !passRes.valid);
+
+    if (!emailRes.valid) {
+      showFeedback(activeLoginFeedback, emailRes.message, true);
+      emailEl?.focus();
+      return;
+    }
+    if (!passRes.valid) {
+      showFeedback(activeLoginFeedback, passRes.message, true);
+      passEl?.focus();
+      return;
+    }
+
+    const cleanEmail = emailRaw.trim();
+    sessionStorage.setItem("biligUserEmail", cleanEmail);
+
+    showFeedback(
+      activeLoginFeedback,
+      "Амжилттай нэвтэрлээ! Шүүлтүүрийн цонх руу орж байна...",
+      false
+    );
+    activeLoginForm.reset();
+
+    const targetUrl = `filter.html?user=${encodeURIComponent(cleanEmail)}`;
+    const popup = window.open(targetUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.href = targetUrl;
+    }
+  });
 });
