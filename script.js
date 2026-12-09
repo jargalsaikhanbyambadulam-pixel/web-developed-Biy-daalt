@@ -140,13 +140,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkPassword = (val) => {
     if (typeof validatePassword === "function") return validatePassword(val);
     const raw = String(val ?? "");
+    if (raw.length < 8) {
+      return { valid: false, message: "Нууц үг дор хаяж 8 тэмдэгттэй байна." };
+    }
+    if (/\s/.test(raw)) {
+      return { valid: false, message: "Нууц үг хоосон зай агуулахгүй байна." };
+    }
     const hasLetter = /[A-Za-zА-Яа-яЁёӨөҮү]/.test(raw);
     const hasDigit = /\d/.test(raw);
-    if (raw.length < 8 || /\s/.test(raw) || !hasLetter || !hasDigit) {
-      return {
-        valid: false,
-        message: "Нууц үг дор хаяж 8 тэмдэгт, зайгүй, үсэг болон тоо агуулна."
-      };
+    if (!hasLetter || !hasDigit) {
+      return { valid: false, message: "Нууц үг заавал үсэг болон тоо агуулсан байна." };
     }
     return { valid: true, message: "" };
   };
@@ -179,14 +182,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!nameRes.valid) {
       showFeedback(orderFeedback, nameRes.message, true);
+      nameEl?.focus();
       return;
     }
     if (!phone) {
       showFeedback(orderFeedback, "Утасны дугаараа заавал оруулна уу.", true);
+      phoneEl?.focus();
       return;
     }
     if (!type) {
       showFeedback(orderFeedback, "Захиалгын төрлөө сонгоно уу.", true);
+      typeEl?.focus();
       return;
     }
 
@@ -216,18 +222,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!nameRes.valid) {
       showFeedback(contactFeedback, nameRes.message, true);
+      nameEl?.focus();
       return;
     }
     if (!phone) {
       showFeedback(contactFeedback, "Утасны дугаараа заавал оруулна уу.", true);
+      phoneEl?.focus();
       return;
     }
     if (!emailRes.valid) {
       showFeedback(contactFeedback, emailRes.message, true);
+      emailEl?.focus();
       return;
     }
     if (!msgRes.valid) {
       showFeedback(contactFeedback, msgRes.message, true);
+      msgEl?.focus();
       return;
     }
 
@@ -235,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.reset();
   });
 
-  // 8. Нэвтрэх цэс (Login Modal) нээх / хаах ба шалгах
+  // 8. Нэвтрэх цэс (Modal байвал нээх/хаах) ба нэвтрэх форм шалгалт
   const loginModal = document.getElementById("loginModal");
   const openLoginBtn = document.getElementById("openLoginBtn");
   const closeLoginBtn = document.getElementById("closeLoginBtn");
@@ -254,15 +264,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  openLoginBtn?.addEventListener("click", () => setLoginOpen(true));
-  closeLoginBtn?.addEventListener("click", () => setLoginOpen(false));
-  loginBackdrop?.addEventListener("click", () => setLoginOpen(false));
+  if (loginModal) {
+    openLoginBtn?.addEventListener("click", () => setLoginOpen(true));
+    closeLoginBtn?.addEventListener("click", () => setLoginOpen(false));
+    loginBackdrop?.addEventListener("click", () => setLoginOpen(false));
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && loginModal?.classList.contains("is-open")) {
-      setLoginOpen(false);
-    }
-  });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && loginModal.classList.contains("is-open")) {
+        setLoginOpen(false);
+      }
+    });
+  }
 
   loginForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -277,10 +289,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!emailRes.valid) {
       showFeedback(loginFeedback, emailRes.message, true);
+      emailEl?.focus();
       return;
     }
     if (!passRes.valid) {
       showFeedback(loginFeedback, passRes.message, true);
+      passEl?.focus();
       return;
     }
 

@@ -585,6 +585,31 @@
     <a href="#hero" class="up-fab" aria-label="Дээш буцах">↑</a>
   </div>
 
+  <!-- НЭВТРЭХ ХЭСЭГ -->
+    <section id="login-section" class="sub-section">
+      <div class="login-box">
+        <div class="login-box-head">
+          <span class="badge-pill">ХЭРЭГЛЭГЧИЙН НЭВТРЭЛТ</span>
+          <h2>Нэвтрэх</h2>
+          <p>Бүртгэлтэй и-мэйл болон нууц үгээ оруулж нэвтэрнэ үү.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="loginEmail">И-МЭЙЛ *</label>
+            <input type="email" id="loginEmail" placeholder="name@example.com" />
+          </div>
+
+          <div class="form-field">
+            <label for="loginPassword">НУУЦ ҮГ *</label>
+            <input type="password" id="loginPassword" placeholder="Дор хаяж 8 тэмдэгт, үсэг ба тоо" />
+          </div>
+
+          <button type="submit" class="btn-primary">Нэвтрэх ➔</button>
+          <p id="loginFeedback" class="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   <script src="js/lab9-experiments.js"></script>
   <script src="js/algorithms.js"></script>
   <script src="js/validators.js"></script>
