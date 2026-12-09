@@ -1014,9 +1014,10 @@ body.light-mode .foot-bar {
     border-radius: 18px;
   }
 }
-/* ШҮҮЛТҮҮРИЙН ЦОНХНЫ ЦЭГЦТЭЙ ЗАГВАР */
+
+/* ШҮҮЛТҮҮРИЙН ЦОНХНЫ ЦЭГЦТЭЙ ЗАГВАР + НЭМЭЛТ САНААНУУД */
 #filter-tracker.sub-section {
-  max-width: 1160px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 28px 20px 64px;
 }
@@ -1052,11 +1053,18 @@ body.light-mode .foot-bar {
   color: var(--text-muted);
 }
 
+.filter-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
 .filter-date-box {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 220px;
+  min-width: 210px;
 }
 
 .filter-date-box label {
@@ -1254,13 +1262,39 @@ body.light-mode .f-status-pill.ok {
 .f-meta {
   font-size: 0.84rem;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.f-progress-wrap {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.f-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9333ea, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.f-progress-bar.is-due {
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
 }
 
 .f-msg {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
+}
+
+.f-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .btn-renew-filter {
@@ -1281,6 +1315,25 @@ body.light-mode .f-status-pill.ok {
 .btn-renew-filter:hover {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(236, 72, 153, 0.45);
+}
+
+.btn-order-filter {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-block;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-order-filter:hover {
+  border-color: #ec4899;
 }
 
 .filter-log-box {
