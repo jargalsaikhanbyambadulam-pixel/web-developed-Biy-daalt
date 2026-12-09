@@ -1,6 +1,22 @@
 import { checkMany } from "./lotteryChecker.js";
 import { checkLotteryNumberApi } from "./mockApi.js";
 
+const createEl = (tag) => {
+  if (typeof document !== "undefined" && typeof document.createElement === "function") {
+    return document.createElement(tag);
+  }
+  const children = [];
+  return {
+    tagName: String(tag).toUpperCase(),
+    className: "",
+    textContent: "",
+    children,
+    appendChild(child) {
+      children.push(child);
+    }
+  };
+};
+
 export const setBusy = (isBusy, { submitBtn, cancelBtn, inputEl } = {}) => {
   const busy = Boolean(isBusy);
   if (submitBtn) {
@@ -20,23 +36,23 @@ export const showResult = (container, results = [], summaryText = "") => {
   container.replaceChildren();
 
   if (summaryText) {
-    const summaryEl = document.createElement("p");
+    const summaryEl = createEl("p");
     summaryEl.className = "lot-summary";
     summaryEl.textContent = summaryText;
     container.appendChild(summaryEl);
   }
 
-  const ul = document.createElement("ul");
+  const ul = createEl("ul");
   ul.className = "lot-list";
 
   for (const item of results) {
-    const li = document.createElement("li");
+    const li = createEl("li");
     li.className = `lot-item status-${item.status}`;
 
-    const codeSpan = document.createElement("strong");
+    const codeSpan = createEl("strong");
     codeSpan.textContent = item.code || "(хоосон)";
 
-    const detailSpan = document.createElement("span");
+    const detailSpan = createEl("span");
     if (item.ok) {
       detailSpan.textContent = item.data?.won
         ? ` — ХОЖСОН (${item.data.prize}₮)`
