@@ -954,3 +954,69 @@ img {
     border-radius: 18px;
   }
 }
+/* НЭВТРЭХ ЦЭС (CARD ХЭМЖЭЭ & ЗАЙ) */
+#login-section.sub-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 64px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+}
+
+.login-box-head {
+  margin-bottom: 20px;
+}
+
+.login-box-head h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.login-box-head p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.login-box .form-field {
+  margin-bottom: 16px;
+}
+
+/* Хөтчийн цагаан autofill дэвсгэрийг хар нил ягаан болгох */
+.login-box input:-webkit-autofill,
+.login-box input:-webkit-autofill:hover,
+.login-box input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc;
+  -webkit-box-shadow: 0 0 0 1000px #120926 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.login-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .login-box {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+}
