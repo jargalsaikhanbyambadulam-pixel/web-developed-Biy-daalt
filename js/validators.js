@@ -1,80 +1,58 @@
-// Лаб 9.3: js/validators.js
-
 function validateName(value) {
-  if (typeof value !== "string") {
-    return { valid: false, message: "Нэр текст байх ёстой." };
-  }
-
-  const trimmed = value.trim();
-  if (trimmed.length === 0) {
-    return { valid: false, message: "Нэр хоосон байж болохгүй." };
-  }
-
+  const trimmed = String(value ?? "").trim();
   if (trimmed.length < 2 || trimmed.length > 50) {
-    return { valid: false, message: "Нэр 2–50 тэмдэгтийн хооронд байх ёстой." };
+    return { valid: false, message: "Нэр 2–50 тэмдэгтийн хооронд байна." };
   }
-
-  if (/[0-9]/.test(trimmed)) {
-    return { valid: false, message: "Нэр тоо агуулж болохгүй." };
+  if (/\d/.test(trimmed)) {
+    return { valid: false, message: "Нэр тоо агуулахгүй байна." };
   }
-
-  return { valid: true, value: trimmed, message: "" };
+  return { valid: true, message: "", value: trimmed };
 }
 
 function validateEmail(value) {
-  if (typeof value !== "string") {
-    return { valid: false, message: "И-мэйл буруу байна." };
+  const raw = String(value ?? "");
+  if (!raw.trim()) {
+    return { valid: false, message: "И-мэйл хаяг хоосон байж болохгүй." };
   }
-
-  const trimmed = value.trim();
-  if (trimmed.length === 0) {
-    return { valid: false, message: "И-мэйл хоосон байж болохгүй." };
+  if (/\s/.test(raw)) {
+    return { valid: false, message: "И-мэйл хаяг зай агуулахгүй байна." };
   }
-
-  if (/\s/.test(trimmed)) {
-    return { valid: false, message: "И-мэйл зай агуулж болохгүй." };
-  }
-
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!emailRegex.test(trimmed)) {
-    return { valid: false, message: "И-мэйл «нэр@домэйн.өргөтгөл» хэлбэртэй байх ёстой." };
+  if (!emailRegex.test(raw)) {
+    return {
+      valid: false,
+      message: 'И-мэйл "нэр@домэйн.өргөтгөл" хэлбэртэй байна.'
+    };
   }
-
-  return { valid: true, value: trimmed, message: "" };
+  return { valid: true, message: "", value: raw };
 }
 
 function validatePassword(value) {
-  if (typeof value !== "string") {
-    return { valid: false, message: "Нууц үг буруу байна." };
+  const raw = String(value ?? "");
+  if (raw.length < 8) {
+    return { valid: false, message: "Нууц үг дор хаяж 8 тэмдэгттэй байна." };
   }
-
-  if (value.length < 8) {
-    return { valid: false, message: "Нууц үг дор хаяж 8 тэмдэгт байх ёстой." };
+  if (/\s/.test(raw)) {
+    return { valid: false, message: "Нууц үг хоосон зай агуулахгүй байна." };
   }
-
-  if (/\s/.test(value)) {
-    return { valid: false, message: "Нууц үг хоосон зай агуулж болохгүй." };
-  }
-
-  const hasLetter = /[A-Za-zА-Яа-яЁёӨөҮү]/.test(value);
-  const hasDigit = /[0-9]/.test(value);
-
+  const hasLetter = /[A-Za-zА-Яа-яЁёӨөҮү]/.test(raw);
+  const hasDigit = /\d/.test(raw);
   if (!hasLetter || !hasDigit) {
-    return { valid: false, message: "Нууц үг үсэг болон тоо заавал агуулна." };
+    return {
+      valid: false,
+      message: "Нууц үг кирилл эсвэл латин үсэг болон тоо агуулна."
+    };
   }
-
-  return { valid: true, value, message: "" };
+  return { valid: true, message: "", value: raw };
 }
 
 function validateMessage(value) {
-  if (typeof value !== "string") {
-    return { valid: false, message: "Мессеж буруу байна." };
-  }
-
-  const trimmed = value.trim();
+  const trimmed = String(value ?? "").trim();
   if (trimmed.length < 10 || trimmed.length > 500) {
-    return { valid: false, message: "Мессеж 10–500 тэмдэгтийн хооронд байх ёстой." };
+    return {
+      valid: false,
+      message: "Мессеж 10–500 тэмдэгтийн хооронд байна."
+    };
   }
-
-  return { valid: true, value: trimmed, message: "" };
+  return { valid: true, message: "", value: trimmed };
 }
