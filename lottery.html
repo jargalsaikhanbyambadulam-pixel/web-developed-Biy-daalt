@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лаб 12 — Сугалааны дугаар шалгагч</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lot-page">
+  <main class="lot-card">
+    <h1>Сугалааны дугаар шалгагч</h1>
+    <p class="lot-sub">6 оронтой дугааруудыг таслал эсвэл зайгаар тусгаарлан оруулна уу.</p>
+
+    <form id="lotteryForm" class="lot-form">
+      <label for="lotteryCodesInput">Сугалааны дугаарууд</label>
+      <input
+        id="lotteryCodesInput"
+        name="codes"
+        type="text"
+        placeholder="Жишээ: 104829 773910 123"
+        autocomplete="off"
+      />
+      <div class="lot-actions">
+        <button id="lotterySubmitBtn" type="submit">Шалгах</button>
+        <button id="lotteryCancelBtn" type="button" disabled>Цуцлах</button>
+      </div>
+    </form>
+
+    <section id="lotteryResult" aria-live="polite" class="lot-result"></section>
+    <p id="lotteryBench" class="lot-bench"></p>
+  </main>
+
+  <script type="module" src="js/lotteryPage.js"></script>
+</body>
+</html>
