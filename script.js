@@ -301,4 +301,190 @@ document.addEventListener("DOMContentLoaded", () => {
     showFeedback(loginFeedback, "Амжилттай нэвтэрлээ!", false);
     loginForm.reset();
   });
+  // 9. 3 давхар шүүлтүүр (1 сар / 3 сар / 6 сар) & Нэвтэрсэн хэрэглэгчийн самбар
+  const FILTER_STEPS = [
+    { id: "f1", step: "1-Р ШҮҮЛТҮҮР", name: "Тунадас шүүгч (Sediment)", months: 1 },
+    { id: "f2", step: "2-Р ШҮҮЛТҮҮР", name: "Идэвхжүүлсэн нүүрс (Pre-Carbon)", months: 3 },
+    { id: "f3", step: "3-Р ШҮҮЛТҮҮР", name: "RO / Эрдэсжүүлэгч (Post-Carbon)", months: 6 }
+  ];
+
+  const baseDateInput = document.getElementById("filterBaseDate");
+  const filterCardsGrid = document.getElementById("filterCardsGrid");
+  const filterStatusLog = document.getElementById("filterStatusLog");
+  const userDash = document.getElementById("userFilterDashboard");
+  const loggedUserTitle = document.getElementById("loggedUserTitle");
+  const loggedUserSummary = document.getElementById("loggedUserSummary");
+  const userAlertBanner = document.getElementById("userAlertBanner");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  const toInputDate = (d) => d.toISOString().slice(0, 10);
+  const addMonths = (dateStr, months) => {
+    const d = new Date(dateStr + "T00:00:00");
+    d.setMonth(d.getMonth() + months);
+    return d;
+  };
+
+  // Анхны огноог 40 хоногийн өмнөхөөр тавьснаар 1 сарын шүүлтүүр шууд "солих болсон" жишээг харуулна
+  const defaultPastDate = new Date();
+  defaultPastDate.setDate(defaultPastDate.getDate() - 40);
+
+  let state = {
+    baseDate: toInputDate(defaultPastDate),
+    lastChanged: {
+      f1: toInputDate(defaultPastDate),
+      f2: toInputDate(defaultPastDate),
+      f3: toInputDate(defaultPastDate)
+    },
+    currentUser: null,
+    history: []
+  };
+
+  if (baseDateInput) baseDateInput.value = state.baseDate;
+
+  const renderFilters = () => {
+    if (!filterCardsGrid) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const dueItems = [];
+    const upcomingItems = [];
+
+    filterCardsGrid.innerHTML = FILTER_STEPS.map((item) => {
+      const startStr = state.lastChanged[item.id] || state.baseDate;
+      const dueDate = addMonths(startStr, item.months);
+      const diffDays = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+
+      let statusClass = "ok";
+      let pillClass = "ok";
+      let statusLabel = `${item.months} сар тутам`;
+      let statusMsg = `Дараагийн солих огноо: ${dueDate.toLocaleDateString("mn-MN")} (${diffDays} хоног үлдсэн)`;
+
+      if (diffDays <= 0) {
+        statusClass = "is-due";
+        pillClass = "due";
+        statusLabel = "Солих болсон!";
+        statusMsg = `⚠️ Одоо солих болсон байна! (Хугацаа ${Math.abs(diffDays)} хоног хэтэрсэн)`;
+        dueItems.push(`${item.step} — ${item.name}`);
+      } else if (diffDays <= 10) {
+        statusClass = "is-soon";
+        pillClass = "soon";
+        statusLabel = `${diffDays} хоног үлдсэн`;
+        statusMsg = `Удахгүй солино (${dueDate.toLocaleDateString("mn-MN")})`;
+        upcomingItems.push(`${item.step} (${diffDays} хоног)`);
+      } else {
+        upcomingItems.push(`${item.step} (${dueDate.toLocaleDateString("mn-MN")})`);
+      }
+
+      return `
+        <article class="f-card ${statusClass}">
+          <div>
+            <div class="f-card-top">
+              <span class="f-step">${item.step} • ${item.months} САР</span>
+              <span class="f-status-pill ${pillClass}">${statusLabel}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <p class="f-meta">Сүүлд тооцсон: ${startStr}</p>
+            <p class="f-msg">${statusMsg}</p>
+          </div>
+          <button type="button" class="btn-renew-filter" data-filter-id="${item.id}">
+            ✓ Шүүлтүүр сольсон гэж тэмдэглэх
+          </button>
+        </article>
+      `;
+    }).join("");
+
+    // Карт бүр дээр "Сольсон" товч ажиллуулах
+    filterCardsGrid.querySelectorAll(".btn-renew-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fid = btn.dataset.filterId;
+        const stepObj = FILTER_STEPS.find((x) => x.id === fid);
+        const nowStr = toInputDate(new Date());
+        state.lastChanged[fid] = nowStr;
+        const nextDue = addMonths(nowStr, stepObj.months).toLocaleDateString("mn-MN");
+        state.history.unshift(
+          `✅ ${stepObj.step} (${stepObj.name}) — ${nowStr} өдөр солисон. Дараагийн солих хугацаа: ${nextDue}.`
+        );
+        renderFilters();
+      });
+    });
+
+    // Нэвтэрсэн хэрэглэгчийн самбарыг шинэчлэх
+    if (userDash) {
+      if (state.currentUser) {
+        userDash.classList.remove("is-hidden");
+        if (loggedUserTitle) {
+          loggedUserTitle.textContent = `Хэрэглэгч: ${state.currentUser}`;
+        }
+        if (loggedUserSummary) {
+          loggedUserSummary.textContent =
+            dueItems.length > 0
+              ? `Одоо солих шаардлагатай ${dueItems.length} шүүлтүүр байна.`
+              : "Одоогоор яаралтай солих шүүлтүүр алга байна.";
+        }
+        if (userAlertBanner) {
+          if (dueItems.length > 0) {
+            userAlertBanner.className = "alert-banner is-due";
+            userAlertBanner.textContent = `🔔 Мэдэгдэл: "${dueItems.join(", ")}" — ОДОО СОЛИХ БОЛСОН ШҮҮ!`;
+          } else {
+            userAlertBanner.className = "alert-banner is-ok";
+            userAlertBanner.textContent = `✨ Бүх шүүлтүүр хэвийн. Дараагийн хуваарь: ${upcomingItems.join(" | ")}`;
+          }
+        }
+      } else {
+        userDash.classList.add("is-hidden");
+      }
+    }
+
+    // Түүхийн жагсаалт
+    if (filterStatusLog) {
+      const autoLines = FILTER_STEPS.map((item) => {
+        const startStr = state.lastChanged[item.id] || state.baseDate;
+        const dueDate = addMonths(startStr, item.months);
+        const isDue = dueDate <= today;
+        return isDue
+          ? `🔴 <strong>${item.step}</strong> (${item.months} сар): <strong>Одоо солих болсон</strong> (хугацаа: ${dueDate.toLocaleDateString("mn-MN")})`
+          : `🟣 <strong>${item.step}</strong> (${item.months} сар): Энэ үед солино — <strong>${dueDate.toLocaleDateString("mn-MN")}</strong>`;
+      });
+
+      filterStatusLog.innerHTML = [...state.history, ...autoLines]
+        .slice(0, 6)
+        .map((line) => `<li>${line}</li>`)
+        .join("");
+    }
+  };
+
+  baseDateInput?.addEventListener("change", (e) => {
+    const val = e.target.value;
+    if (!val) return;
+    state.baseDate = val;
+    state.lastChanged = { f1: val, f2: val, f3: val };
+    state.history.unshift(`📅 Суурилуулсан огноог ${val} болгож шинэчиллээ.`);
+    renderFilters();
+  });
+
+  logoutBtn?.addEventListener("click", () => {
+    state.currentUser = null;
+    renderFilters();
+  });
+
+  // Нэвтрэх форм амжилттай болоход хэрэглэгчийн хувийн мэдээллийг харуулна
+  const originalLoginForm = document.getElementById("loginForm");
+  originalLoginForm?.addEventListener("submit", () => {
+    const emailVal = document.getElementById("loginEmail")?.value.trim() ?? "";
+    const passVal = document.getElementById("loginPassword")?.value ?? "";
+    const emailOk = typeof checkEmail === "function"
+      ? checkEmail(emailVal).valid
+      : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal) && !/\s/.test(emailVal);
+    const passOk = typeof checkPassword === "function"
+      ? checkPassword(passVal).valid
+      : passVal.length >= 8 && !/\s/.test(passVal) && /[A-Za-zА-Яа-яЁёӨөҮү]/.test(passVal) && /\d/.test(passVal);
+
+    if (emailOk && passOk) {
+      state.currentUser = emailVal;
+      renderFilters();
+      document.getElementById("filter-tracker")?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  renderFilters();
 });

@@ -599,11 +599,50 @@
             <label for="loginEmail">И-МЭЙЛ *</label>
             <input type="email" id="loginEmail" placeholder="name@example.com" />
           </div>
-
+          <a href="#login-section" class="nav-a nav-login">🔐 Нэвтрэх</a>
           <div class="form-field">
             <label for="loginPassword">НУУЦ ҮГ *</label>
             <input type="password" id="loginPassword" placeholder="Дор хаяж 8 тэмдэгт, үсэг ба тоо" />
           </div>
+          <!-- ШҮҮЛТҮҮР СОЛИХ ХУГАЦАА & ХЭРЭГЛЭГЧИЙН САМБАР -->
+    <section id="filter-tracker" class="sub-section">
+      <div class="filter-panel">
+        <div class="filter-head">
+          <div>
+            <span class="badge-pill">3 ДАВХАР ШҮҮЛТҮҮРИЙН ХЯНАЛТ</span>
+            <h2>Шүүлтүүр солих хугацаа ба мэдэгдэл</h2>
+            <p>1-р шүүлтүүр 1 сар, 2-р шүүлтүүр 3 сар, 3-р шүүлтүүр 6 сарын давтамжтай солигдоно.</p>
+          </div>
+
+          <div class="filter-date-box">
+            <label for="filterBaseDate">СУУРИЛУУЛСАН / ЭХЛЭХ ОГНОО</label>
+            <input type="date" id="filterBaseDate" />
+          </div>
+        </div>
+
+        <!-- Нэвтэрсэн үед гарч ирэх хувийн мэдээллийн самбар -->
+        <div id="userFilterDashboard" class="user-dash is-hidden" aria-live="polite">
+          <div class="user-dash-top">
+            <div>
+              <span class="dash-badge">НЭВТЭРСЭН ХЭРЭГЛЭГЧ</span>
+              <h3 id="loggedUserTitle">Хэрэглэгчийн төхөөрөмжийн төлөв</h3>
+              <p id="loggedUserSummary"></p>
+            </div>
+            <button type="button" id="logoutBtn" class="btn-outline btn-sm">Гарах</button>
+          </div>
+          <div id="userAlertBanner" class="alert-banner"></div>
+        </div>
+
+        <!-- 3 давхар шүүлтүүрийн картууд энд JS-ээр үүснэ -->
+        <div id="filterCardsGrid" class="filter-cards-grid"></div>
+
+        <!-- Солих болсон / Солисон / Дараагийн төлөвийн бүртгэл -->
+        <div class="filter-log-box">
+          <h3>Шүүлтүүрийн төлөв ба түүх</h3>
+          <ul id="filterStatusLog" class="filter-log-list"></ul>
+        </div>
+      </div>
+    </section>
 
           <button type="submit" class="btn-primary">Нэвтрэх ➔</button>
           <p id="loginFeedback" class="form-note" aria-live="polite"></p>
