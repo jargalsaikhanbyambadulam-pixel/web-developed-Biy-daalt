@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Билиг Ус — Админ нэвтрэх</title>
+  <link rel="stylesheet" href="./bilig-theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>Билиг Ус — Админ нэвтрэх</strong>
+    <nav class="nav-links">
+      <a href="./index.html">Нүүр</a>
+      <a href="./user-portal.html">Хэрэглэгч</a>
+      <a class="active" href="./admin-login.html">Админ нэвтрэх</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:480px;">
+    <section class="glass-card">
+      <h2 style="margin-top:0;">Админ эрхээр нэвтрэх</h2>
+      <p style="color:var(--muted);">Тестийн эрх: <strong>admin</strong> / <strong>bilig2026</strong></p>
+      <form id="loginForm" style="display:grid; gap:12px;">
+        <input id="username" type="text" placeholder="Нэвтрэх нэр" value="admin" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="password" type="password" placeholder="Нууц үг" value="bilig2026" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <button type="submit" class="btn">Нэвтрэх</button>
+      </form>
+      <div id="loginMsg" style="margin-top:12px; font-weight:600; color:var(--warn);"></div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('./php-lab14/api/auth.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'login',
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok && data.authenticated) {
+        window.location.href = './admin-portal.html';
+      } else {
+        document.getElementById('loginMsg').textContent = data.error || 'Нэвтэрч чадсангүй.';
+      }
+    });
+  </script>
+</body>
+</html>

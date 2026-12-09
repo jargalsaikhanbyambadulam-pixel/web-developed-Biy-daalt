@@ -14,30 +14,21 @@
       <a href="./filter.html">Шүүлт</a>
       <a href="./lottery.html">Сугалаа</a>
       <a class="active" href="./user-portal.html">Хэрэглэгч</a>
-      <a href="./admin-portal.html">Админ</a>
+      <a href="./admin-login.html">Админ нэвтрэх</a>
     </nav>
   </header>
 
   <main class="container">
-    <!-- Сонирхол татах хямдрал ба хэмнэлтийн хэсэг -->
     <section class="glass-card" style="margin-bottom:20px; border-left: 6px solid var(--accent);">
       <span class="badge-save">ОНЦГОЙ ХЯМДРАЛ & ХЭМНЭЛТ</span>
       <h2 style="margin:8px 0 6px;">Шүүлтүүр солих багцын хэмнэлт тооцоолуур</h2>
-      <p style="margin:0 0 12px; color:var(--muted);">
-        Олон шүүлтүүр нэг дор захиалснаар та хэчнээн төгрөг хэмнэж байгаагаа доороос харна уу.
-      </p>
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <label>Тоо ширхэг:
-          <input id="promoQty" type="number" min="1" max="20" value="2" style="padding:8px 10px; border-radius:10px; border:1px solid var(--border); width:80px;" />
-        </label>
-        <label>Хямдралын хувь (%):
-          <input id="promoDisc" type="number" min="0" max="70" value="15" style="padding:8px 10px; border-radius:10px; border:1px solid var(--border); width:80px;" />
-        </label>
-        <div id="savingsBanner" style="font-weight:700; color:var(--ok); font-size:16px;"></div>
+        <label>Тоо ширхэг: <input id="promoQty" type="number" min="1" max="20" value="2" style="padding:8px; border-radius:10px; border:1px solid var(--border); width:80px;" /></label>
+        <label>Хямдралын хувь (%): <input id="promoDisc" type="number" min="0" max="70" value="15" style="padding:8px; border-radius:10px; border:1px solid var(--border); width:80px;" /></label>
+        <div id="savingsBanner" style="font-weight:700; color:var(--ok);"></div>
       </div>
     </section>
 
-    <!-- Бүтээгдэхүүний хэсэг (Захиалах, Хадгалах, Буцах) -->
     <section class="glass-card" style="margin-bottom:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 style="margin:0;">Шүүлтүүр ба Бүтээгдэхүүн</h2>
@@ -46,36 +37,33 @@
       <div id="productsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:16px;"></div>
     </section>
 
-    <!-- Хэрэглэгчийн хадгалсан бүтээгдэхүүн -->
     <section class="glass-card" style="margin-bottom:20px;">
       <h2 style="margin-top:0;">Хадгалсан бүтээгдэхүүн (<span id="savedCount">0</span>)</h2>
       <div id="savedProductsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;"></div>
     </section>
 
-    <!-- Нэвтрэлгүйгээр утас/имэйлээр шалгах ба сануулга илгээх хэсэг -->
     <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Шүүлтүүр солих хугацаа шалгах & Сануулга (Нэвтрэхгүйгээр)</h2>
-      <p style="color:var(--muted); margin-top:0;">
-        Утасны дугаар эсвэл имэйлээ бичээд дараагийн удаа хэзээ солихыг шууд харж, сануулга илгээнэ үү.
-      </p>
+      <h2 style="margin-top:0;">Хугацаа шалгах & Сануулга турших (Нэвтрэхгүйгээр)</h2>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <input id="lookupInput" type="text" placeholder="Утас (99112233) эсвэл имэйл..." style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); min-width:240px;" />
+        <input id="lookupInput" type="text" placeholder="Утас (99112233) эсвэл имэйл..." style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); min-width:220px;" />
         <button id="lookupBtn" type="button" class="btn">Хугацаа харах</button>
         <button id="showAllBtn" type="button" class="btn btn-secondary">Бүгдийг харах</button>
+        <button id="tryDueBtn" type="button" class="btn">Хугацаа болсон хүмүүст мэдэгдэл илгээх (Try)</button>
       </div>
       <div id="reminderRecords"></div>
+      <h3 style="margin-top:18px;">Илгээгдсэн мэдэгдлүүдийн түүх (Имэйл / Утас)</h3>
+      <div id="outboxList"></div>
     </section>
 
-    <!-- Захиалах / Санал хүсэлт илгээх форм -->
     <section class="glass-card">
-      <h2 style="margin-top:0;">Захиалга & Санал хүсэлт илгээх</h2>
-      <form id="orderForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+      <h2 style="margin-top:0;">Захиалах & Хугацаа бүртгэх</h2>
+      <form id="orderForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
         <input id="custName" type="text" placeholder="Таны нэр" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="custPhone" type="text" placeholder="Утасны дугаар" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="custEmail" type="email" placeholder="Имэйл хаяг" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="custPhone" type="text" placeholder="Утас" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="custEmail" type="email" placeholder="Имэйл" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
         <input id="custAddr" type="text" placeholder="Хүргэлтийн хаяг" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
         <select id="custProductSelect" style="padding:10px; border-radius:10px; border:1px solid var(--border);"></select>
-        <button type="submit" class="btn">Захиалах & Хугацаа бүртгэх</button>
+        <button type="submit" class="btn">Захиалах</button>
       </form>
       <div id="orderStatusMsg" style="margin-top:10px; font-weight:600; color:var(--ok);"></div>
     </section>
@@ -84,203 +72,178 @@
   <script>
     const API = './php-lab14/api/store_extended.php';
     const SAVED_KEY = 'bilig_saved_products_v1';
-    let currentState = null;
-
+    let state = null;
     const fmtMnt = (n) => Number(n || 0).toLocaleString('mn-MN') + ' ₮';
 
     function getSavedIds() {
       try {
-        const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
-        return Array.isArray(raw) ? raw.map(Number) : [];
-      } catch {
-        return [];
-      }
+        const d = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+        return Array.isArray(d) ? d.map(Number) : [];
+      } catch { return []; }
     }
 
-    function toggleSaveProduct(id) {
-      const numId = Number(id);
-      const list = getSavedIds();
-      const idx = list.indexOf(numId);
-      if (idx >= 0) {
-        list.splice(idx, 1);
-      } else {
-        list.push(numId);
-      }
-      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+    function toggleSave(id) {
+      const n = Number(id);
+      const arr = getSavedIds();
+      const idx = arr.indexOf(n);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(n);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(arr));
       renderProducts();
-      renderSavedProducts();
+      renderSaved();
     }
 
-    function updateSavingsCalculator() {
+    function updateSavings() {
       const qty = Math.max(1, Number(document.getElementById('promoQty').value || 1));
       const disc = Math.min(80, Math.max(0, Number(document.getElementById('promoDisc').value || 0)));
-      const baseUnit = currentState?.products?.[0]?.price_mnt || 85000;
-      const originalTotal = baseUnit * qty;
-      const savedAmount = Math.round((originalTotal * disc) / 100);
-      const finalTotal = originalTotal - savedAmount;
+      const unit = state?.products?.[0]?.price_mnt || 85000;
+      const total = unit * qty;
+      const saved = Math.round(total * disc / 100);
       document.getElementById('savingsBanner').textContent =
-        `Нийт дүн: ${fmtMnt(originalTotal)} → Хямдарсан үнэ: ${fmtMnt(finalTotal)} (Та ${fmtMnt(savedAmount)} хэмнэж байна!)`;
+        `Үндсэн: ${fmtMnt(total)} → Хямдарсан: ${fmtMnt(total - saved)} (${fmtMnt(saved)} хэмнэлт)`;
     }
 
     function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const select = document.getElementById('custProductSelect');
-      const savedIds = getSavedIds();
-      const products = currentState?.products || [];
+      const saved = getSavedIds();
+      const prods = state?.products || [];
+      document.getElementById('custProductSelect').innerHTML =
+        prods.map(p => `<option value="${p.id}">${p.title} (${fmtMnt(p.price_mnt)})</option>`).join('');
 
-      select.innerHTML = products.map(p => `<option value="${p.id}">${p.title} (${fmtMnt(p.price_mnt)})</option>`).join('');
-
-      grid.innerHTML = products.map(p => {
-        const disc = Number(p.discount_percent || 0);
-        const orig = Number(p.price_mnt || 0);
-        const finalPrice = Math.round(orig * (100 - disc) / 100);
-        const savedMnt = orig - finalPrice;
-        const isSaved = savedIds.includes(Number(p.id));
+      document.getElementById('productsGrid').innerHTML = prods.map(p => {
+        const finalP = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
+        const savedP = Number(p.price_mnt) - finalP;
+        const isSaved = saved.includes(Number(p.id));
         return `
           <div class="glass-card" style="padding:14px;">
-            <span class="badge-save">-${disc}% Хямдрал · ${fmtMnt(savedMnt)} хэмнэнэ</span>
+            <span class="badge-save">-${p.discount_percent}% · ${fmtMnt(savedP)} хэмнэнэ</span>
             <h3 style="margin:8px 0 4px;">${p.title}</h3>
             <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">${p.description}</p>
-            <p style="margin:0 0 12px; font-weight:700; font-size:16px;">
-              ${fmtMnt(finalPrice)} <span style="text-decoration:line-through; color:var(--muted); font-weight:400; font-size:13px;">${fmtMnt(orig)}</span>
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn" onclick="quickOrder(${p.id})">Захиалах</button>
-              <button type="button" class="btn btn-secondary" onclick="toggleSaveProduct(${p.id})">
-                ${isSaved ? '✓ Хадгалсан' : 'Хадгалах'}
-              </button>
+            <p style="margin:0 0 12px; font-weight:700;">${fmtMnt(finalP)}</p>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn" onclick="orderProduct(${p.id})">Захиалах</button>
+              <button type="button" class="btn btn-secondary" onclick="toggleSave(${p.id})">${isSaved ? '✓ Хадгалсан' : 'Хадгалах'}</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderSavedProducts() {
-      const savedIds = getSavedIds();
-      const products = currentState?.products || [];
-      const savedList = products.filter(p => savedIds.includes(Number(p.id)));
-      document.getElementById('savedCount').textContent = String(savedList.length);
-
-      const box = document.getElementById('savedProductsList');
-      if (savedList.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted);">Одоогоор хадгалсан бүтээгдэхүүн алга байна. Дээрх бүтээгдэхүүнээс «Хадгалах» товчийг дарна уу.</p>';
-        return;
-      }
-
-      box.innerHTML = savedList.map(p => `
-        <div class="glass-card" style="padding:12px;">
-          <strong>${p.title}</strong>
-          <div style="margin:6px 0; color:var(--accent); font-weight:700;">${fmtMnt(p.price_mnt)}</div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn" onclick="quickOrder(${p.id})">Захиалах</button>
-            <button type="button" class="btn btn-secondary" onclick="toggleSaveProduct(${p.id})">Хасах</button>
+    function renderSaved() {
+      const saved = getSavedIds();
+      const items = (state?.products || []).filter(p => saved.includes(Number(p.id)));
+      document.getElementById('savedCount').textContent = String(items.length);
+      document.getElementById('savedProductsList').innerHTML = items.length === 0
+        ? '<p style="color:var(--muted);">Хадгалсан бүтээгдэхүүн алга.</p>'
+        : items.map(p => `
+          <div class="glass-card" style="padding:12px;">
+            <strong>${p.title}</strong>
+            <div style="margin:6px 0; font-weight:700;">${fmtMnt(p.price_mnt)}</div>
+            <button type="button" class="btn btn-secondary" onclick="toggleSave(${p.id})">Хасах</button>
           </div>
-        </div>
-      `).join('');
+        `).join('');
     }
 
-    function renderReminderRecords(records) {
-      const wrap = document.getElementById('reminderRecords');
-      if (!records || records.length === 0) {
-        wrap.innerHTML = '<p style="color:var(--muted);">Тохирох шүүлтүүрийн бүртгэл олдсонгүй.</p>';
-        return;
-      }
-      wrap.innerHTML = records.map(r => {
-        const badge = r.status === 'replaced'
-          ? '<span style="color:var(--ok); font-weight:700;">● Сольсон (Ногоон)</span>'
-          : '<span style="color:var(--warn); font-weight:700;">● Солиогүй / Хугацаа ойртсон (Улаан)</span>';
-        return `
-          <div class="glass-card" style="padding:14px; margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <strong>${r.user_name} — ${r.filter_title}</strong>
-              ${badge}
-            </div>
+    function renderRecords(recs) {
+      document.getElementById('reminderRecords').innerHTML = (!recs || recs.length === 0)
+        ? '<p style="color:var(--muted);">Бүртгэл олдсонгүй.</p>'
+        : recs.map(r => `
+          <div class="glass-card" style="padding:12px; margin-bottom:10px;">
+            <strong>${r.user_name} — ${r.filter_title}</strong>
+            <span style="margin-left:10px; font-weight:700; color:${r.status === 'replaced' ? 'var(--ok)' : 'var(--warn)'}">
+              (${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй / Хугацаатай'})
+            </span>
             <div style="margin:6px 0; font-size:14px; color:var(--muted);">
-              Авсан: <strong>${r.purchased_at}</strong> | Дараагийн солих өдөр: <strong>${r.next_replace_date}</strong> | Утас: ${r.phone} | Имэйл: ${r.email}
+              Авсан: ${r.purchased_at} | Солих өдөр: <strong>${r.next_replace_date}</strong> | Утас: ${r.phone} | Имэйл: ${r.email}
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="btn" onclick="sendReminder(${r.id}, 'email')">Имэйлээр сануулга илгээх</button>
-              <button type="button" class="btn" onclick="sendReminder(${r.id}, 'phone')">Утсаар сануулга илгээх</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn" onclick="sendOne(${r.id}, 'email')">Имэйл илгээх</button>
+              <button type="button" class="btn" onclick="sendOne(${r.id}, 'phone')">Утас илгээх</button>
             </div>
           </div>
-        `;
-      }).join('');
+        `).join('');
     }
 
-    async function sendReminder(recordId, channel) {
+    function renderOutbox() {
+      const box = state?.notifications_outbox || [];
+      document.getElementById('outboxList').innerHTML = box.length === 0
+        ? '<p style="color:var(--muted);">Мэдэгдэл илгээгдээгүй байна.</p>'
+        : [...box].reverse().map(m => `
+          <div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:14px;">
+            <strong>[${m.channel.toUpperCase()} → ${m.target}]</strong> ${m.message} <small style="color:var(--muted);">(${m.sent_at})</small>
+          </div>
+        `).join('');
+    }
+
+    async function postJson(payload) {
       const res = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'send_reminder', record_id: recordId, channel }),
+        body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (data.ok) {
-        currentState = data.state;
-        renderReminderRecords(currentState.filter_records);
-        alert(channel === 'email' ? 'Имэйл рүү солих хугацааны сануулга илгээгдлээ!' : 'Утас руу SMS/дуудлагын сануулга илгээгдлээ!');
-      }
+      return res.json();
     }
 
-    async function quickOrder(productId) {
-      const p = (currentState?.products || []).find(item => Number(item.id) === Number(productId));
+    async function sendOne(recordId, channel) {
+      const d = await postJson({ action: 'send_reminder', record_id: recordId, channel });
+      if (d.ok) { state = d.state; renderRecords(state.filter_records); renderOutbox(); }
+    }
+
+    async function orderProduct(pid) {
+      const p = (state?.products || []).find(x => Number(x.id) === Number(pid));
       if (!p) return;
-      const finalPrice = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
-      const res = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'purchase_filter',
-          user_name: document.getElementById('custName').value || 'Зочин хэрэглэгч',
-          phone: document.getElementById('custPhone').value || '99112233',
-          email: document.getElementById('custEmail').value || 'guest@example.mn',
-          address: document.getElementById('custAddr').value || 'Улаанбаатар хот',
-          filter_title: p.title,
-          interval_days: p.interval_days || 120,
-          total_mnt: finalPrice,
-        }),
+      const finalP = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
+      const d = await postJson({
+        action: 'purchase_filter',
+        user_name: document.getElementById('custName').value || 'Зочин хэрэглэгч',
+        phone: document.getElementById('custPhone').value || '99112233',
+        email: document.getElementById('custEmail').value || 'guest@example.mn',
+        address: document.getElementById('custAddr').value || 'Улаанбаатар хот',
+        filter_title: p.title,
+        interval_days: p.interval_days || 120,
+        total_mnt: finalP,
       });
-      const data = await res.json();
-      if (data.ok) {
-        currentState = data.state;
-        renderReminderRecords(currentState.filter_records);
-        document.getElementById('orderStatusMsg').textContent =
-          `"${p.title}" захиалга бүртгэгдэж, дараагийн солих хугацаа автоматаар тооцоологдлоо!`;
+      if (d.ok) {
+        state = d.state;
+        renderRecords(state.filter_records);
+        renderOutbox();
+        document.getElementById('orderStatusMsg').textContent = `"${p.title}" захиалга амжилттай бүртгэгдлээ.`;
       }
     }
 
-    document.getElementById('orderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pid = Number(document.getElementById('custProductSelect').value);
-      await quickOrder(pid);
+    document.getElementById('tryDueBtn').addEventListener('click', async () => {
+      const d = await postJson({ action: 'try_due_notifications' });
+      if (d.ok) {
+        state = d.state;
+        renderRecords(state.filter_records);
+        renderOutbox();
+        alert(`Туршилт амжилттай: ${d.dispatched_count} мэдэгдэл илгээгдлээ!`);
+      }
     });
 
     document.getElementById('lookupBtn').addEventListener('click', async () => {
       const q = document.getElementById('lookupInput').value.trim();
       const res = await fetch(`${API}?lookup=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      if (data.ok) renderReminderRecords(data.records);
+      const d = await res.json();
+      if (d.ok) renderRecords(d.records);
     });
 
-    document.getElementById('showAllBtn').addEventListener('click', () => {
-      renderReminderRecords(currentState?.filter_records || []);
+    document.getElementById('showAllBtn').addEventListener('click', () => renderRecords(state?.filter_records || []));
+    document.getElementById('backBtn').addEventListener('click', () => window.history.length > 1 ? window.history.back() : (window.location.href = './index.html'));
+    document.getElementById('promoQty').addEventListener('input', updateSavings);
+    document.getElementById('promoDisc').addEventListener('input', updateSavings);
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await orderProduct(Number(document.getElementById('custProductSelect').value));
     });
-
-    document.getElementById('backBtn').addEventListener('click', () => {
-      if (window.history.length > 1) window.history.back();
-      else window.location.href = './index.html';
-    });
-
-    document.getElementById('promoQty').addEventListener('input', updateSavingsCalculator);
-    document.getElementById('promoDisc').addEventListener('input', updateSavingsCalculator);
 
     (async function init() {
       const res = await fetch(API);
-      const data = await res.json();
-      currentState = data.state;
+      const d = await res.json();
+      state = d.state;
       renderProducts();
-      renderSavedProducts();
-      renderReminderRecords(currentState.filter_records);
-      updateSavingsCalculator();
+      renderSaved();
+      renderRecords(state.filter_records);
+      renderOutbox();
+      updateSavings();
     })();
   </script>
 </body>
