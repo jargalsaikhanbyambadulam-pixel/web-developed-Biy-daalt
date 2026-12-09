@@ -463,15 +463,25 @@
       </div>
     </section>
 
-    <!-- НЭВТРЭХ ХЭСЭГ -->
+    <!-- НЭВТРЭХ БА БҮРТГҮҮЛЭХ ХЭСЭГ -->
     <section id="login-section" class="sub-section">
       <div class="login-box">
         <div class="login-box-head">
-          <span class="badge-pill">ХЭРЭГЛЭГЧИЙН НЭВТРЭЛТ</span>
-          <h2>Нэвтрэх</h2>
-          <p>Бүртгэлтэй и-мэйл болон нууц үгээ оруулж шүүлтүүрийн хяналтын цонх руу орно уу.</p>
+          <span class="badge-pill">ХЭРЭГЛЭГЧИЙН БУЛАН</span>
+          <h2 id="authTitle">Нэвтрэх</h2>
+          <p id="authSubtitle">Бүртгэлтэй и-мэйл болон нууц үгээ оруулж шүүлтүүрийн хяналтын цонх руу орно уу.</p>
         </div>
 
+        <div class="auth-switch" role="tablist" aria-label="Нэвтрэх эсвэл бүртгүүлэх">
+          <button type="button" id="tabLogin" class="auth-tab is-active" role="tab" aria-selected="true">
+            🔐 Нэвтрэх
+          </button>
+          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">
+            ✨ Бүртгүүлэх
+          </button>
+        </div>
+
+        <!-- НЭВТРЭХ ФОРМ -->
         <form id="loginForm" novalidate>
           <div class="form-field">
             <label for="loginEmail">И-МЭЙЛ *</label>
@@ -485,6 +495,39 @@
 
           <button type="submit" class="btn-primary">Нэвтрэх ➔</button>
           <p id="loginFeedback" class="form-note" aria-live="polite"></p>
+        </form>
+
+        <!-- БҮРТГҮҮЛЭХ ФОРМ -->
+        <form id="registerForm" class="is-hidden" novalidate>
+          <div class="two-col">
+            <div class="form-field">
+              <label for="regName">ХЭРЭГЛЭГЧИЙН НЭР *</label>
+              <input type="text" id="regName" placeholder="Таны нэр" />
+            </div>
+            <div class="form-field">
+              <label for="regPhone">УТАС *</label>
+              <input type="tel" id="regPhone" placeholder="99XXXXXX" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="regEmail">И-МЭЙЛ *</label>
+            <input type="email" id="regEmail" placeholder="name@example.com" />
+          </div>
+
+          <div class="two-col">
+            <div class="form-field">
+              <label for="regPassword">НУУЦ ҮГ *</label>
+              <input type="password" id="regPassword" placeholder="Дор хаяж 8 тэмдэгт, үсэг ба тоо" />
+            </div>
+            <div class="form-field">
+              <label for="regPasswordConfirm">НУУЦ ҮГ ДАВТАХ *</label>
+              <input type="password" id="regPasswordConfirm" placeholder="Нууц үгээ дахин оруулна уу" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Бүртгүүлэх & Шүүлтүүр үзэх ➔</button>
+          <p id="registerFeedback" class="form-note" aria-live="polite"></p>
         </form>
       </div>
     </section>

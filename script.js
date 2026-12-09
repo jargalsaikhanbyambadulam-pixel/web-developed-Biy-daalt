@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.reset();
   });
 
-  // 8. 3 давхар шүүлтүүр (1 сар / 3 сар / 6 сар) & Нэвтэрсэн хэрэглэгчийн самбар
+  // 8. 3 давхар шүүлтүүр (1 сар / 3 сар / 6 сар)
   const FILTER_STEPS = [
     { id: "f1", step: "1-Р ШҮҮЛТҮҮР", name: "Тунадас шүүгч (Sediment)", months: 1 },
     { id: "f2", step: "2-Р ШҮҮЛТҮҮР", name: "Идэвхжүүлсэн нүүрс (Pre-Carbon)", months: 3 },
@@ -268,7 +268,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return d;
   };
 
-  // Анхны огноог 40 хоногийн өмнөхөөр тавьснаар 1 сарын шүүлтүүр шууд "солих болсон" жишээг харуулна
   const defaultPastDate = new Date();
   defaultPastDate.setDate(defaultPastDate.getDate() - 40);
 
@@ -408,22 +407,18 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFilters();
   });
 
-  // 9. Нэвтрэх цэс (Modal байвал нээх/хаах) ба нэвтрэх форм шалгалт
+  // 9. Нэвтрэх modal, нэвтрэх форм ба бүртгүүлэх форм
   const loginModal = document.getElementById("loginModal");
   const openLoginBtn = document.getElementById("openLoginBtn");
   const closeLoginBtn = document.getElementById("closeLoginBtn");
   const loginBackdrop = document.getElementById("loginBackdrop");
-  const loginForm = document.getElementById("loginForm");
-  const loginFeedback = document.getElementById("loginFeedback");
 
   const setLoginOpen = (open) => {
     if (!loginModal) return;
     loginModal.classList.toggle("is-open", open);
     loginModal.setAttribute("aria-hidden", String(!open));
     if (open) {
-      document.getElementById("loginEmail")?.focus();
-    } else if (loginFeedback) {
-      loginFeedback.textContent = "";
+      (document.getElementById("modalLoginEmail") || document.getElementById("loginEmail"))?.focus();
     }
   };
 
@@ -439,7 +434,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  loginForm?.addEventListener("submit", (e) => {
+  const openFilterPage = (email) => {
+    const cleanEmail = email.trim();
+    sessionStorage.setItem("biligUserEmail", cleanEmail);
+    localStorage.setItem("biligLastUser", cleanEmail);
+    const targetUrl = `filter.html?user=${encodeURIComponent(cleanEmail)}`;
+    const popup = window.open(targetUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.href = targetUrl;
+    }
+  };
+
+  const tabLogin = document.getElementById("tabLogin");
+  const tabRegister = document.getElementById("tabRegister");
+  const loginFormEl = document.getElementById("loginForm");
+  const registerFormEl = document.getElementById("registerForm");
+  const authTitle = document.getElementById("authTitle");
+  const authSubtitle = document.getElementById("authSubtitle");
+  const loginFeedbackEl = document.getElementById("loginFeedback");
+  const registerFeedbackEl = document.getElementById("registerFeedback");
+
+  const setAuthMode = (mode) => {
+    const isReg = mode === "register";
+    tabLogin?.classList.toggle("is-active", !isReg);
+    tabRegister?.classList.toggle("is-active", isReg);
+    tabLogin?.setAttribute("aria-selected", String(!isReg));
+    tabRegister?.setAttribute("aria-selected", String(isReg));
+
+    loginFormEl?.classList.toggle("is-hidden", isReg);
+    registerFormEl?.classList.toggle("is-hidden", !isReg);
+
+    if (authTitle) authTitle.textContent = isReg ? "Бүртгүүлэх" : "Нэвтрэх";
+    if (authSubtitle) {
+      authSubtitle.textContent = isReg
+        ? "Шинэ хэрэглэгчээр бүртгүүлж өөрийн усны шүүлтүүрийн хяналтын цонх руу орно уу."
+        : "Бүртгэлтэй и-мэйл болон нууц үгээ оруулж шүүлтүүрийн хяналтын цонх руу орно уу.";
+    }
+  };
+
+  tabLogin?.addEventListener("click", () => setAuthMode("login"));
+  tabRegister?.addEventListener("click", () => setAuthMode("register"));
+
+  const getUsers = () => {
+    try {
+      return JSON.parse(localStorage.getItem("biligRegisteredUsers") || "[]");
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const saveUsers = (users) => {
+    localStorage.setItem("biligRegisteredUsers", JSON.stringify(users));
+  };
+
+  loginFormEl?.addEventListener("submit", (e) => {
     e.preventDefault();
     const emailEl = document.getElementById("loginEmail");
     const passEl = document.getElementById("loginPassword");
@@ -454,41 +502,32 @@ document.addEventListener("DOMContentLoaded", () => {
     markField(passEl, !passRes.valid);
 
     if (!emailRes.valid) {
-      showFeedback(loginFeedback, emailRes.message, true);
+      showFeedback(loginFeedbackEl, emailRes.message, true);
       emailEl?.focus();
       return;
     }
     if (!passRes.valid) {
-      showFeedback(loginFeedback, passRes.message, true);
+      showFeedback(loginFeedbackEl, passRes.message, true);
       passEl?.focus();
       return;
     }
 
-    showFeedback(loginFeedback, "Амжилттай нэвтэрлээ!", false);
-    state.currentUser = emailRaw.trim();
-    state.history.unshift(`🔐 ${state.currentUser} хаягаар нэвтэрлээ.`);
-    loginForm.reset();
+    showFeedback(
+      loginFeedbackEl,
+      "Амжилттай нэвтэрлээ! Шүүлтүүрийн цонх руу орж байна...",
+      false
+    );
+    loginFormEl.reset();
     setLoginOpen(false);
-    renderFilters();
-    document.getElementById("filter-tracker")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    openFilterPage(emailRaw);
   });
 
-  renderFilters();
-
-   renderFilters();
-
-  const activeLoginForm =
-    document.getElementById("loginForm") || document.getElementById("modalLoginForm");
-  const activeLoginFeedback =
-    document.getElementById("loginFeedback") || document.getElementById("modalLoginFeedback");
-
-  activeLoginForm?.addEventListener("submit", (e) => {
+  const modalLoginForm = document.getElementById("modalLoginForm");
+  const modalLoginFeedback = document.getElementById("modalLoginFeedback");
+  modalLoginForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-
-    const emailEl =
-      document.getElementById("loginEmail") || document.getElementById("modalLoginEmail");
-    const passEl =
-      document.getElementById("loginPassword") || document.getElementById("modalLoginPassword");
+    const emailEl = document.getElementById("modalLoginEmail");
+    const passEl = document.getElementById("modalLoginPassword");
 
     const emailRaw = emailEl?.value ?? "";
     const passRaw = passEl?.value ?? "";
@@ -500,30 +539,91 @@ document.addEventListener("DOMContentLoaded", () => {
     markField(passEl, !passRes.valid);
 
     if (!emailRes.valid) {
-      showFeedback(activeLoginFeedback, emailRes.message, true);
+      showFeedback(modalLoginFeedback, emailRes.message, true);
       emailEl?.focus();
       return;
     }
     if (!passRes.valid) {
-      showFeedback(activeLoginFeedback, passRes.message, true);
+      showFeedback(modalLoginFeedback, passRes.message, true);
       passEl?.focus();
       return;
     }
 
-    const cleanEmail = emailRaw.trim();
-    sessionStorage.setItem("biligUserEmail", cleanEmail);
-
     showFeedback(
-      activeLoginFeedback,
+      modalLoginFeedback,
       "Амжилттай нэвтэрлээ! Шүүлтүүрийн цонх руу орж байна...",
       false
     );
-    activeLoginForm.reset();
-
-    const targetUrl = `filter.html?user=${encodeURIComponent(cleanEmail)}`;
-    const popup = window.open(targetUrl, "_blank", "noopener,noreferrer");
-    if (!popup) {
-      window.location.href = targetUrl;
-    }
+    modalLoginForm.reset();
+    setLoginOpen(false);
+    openFilterPage(emailRaw);
   });
+
+  registerFormEl?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById("regName");
+    const phoneEl = document.getElementById("regPhone");
+    const emailEl = document.getElementById("regEmail");
+    const passEl = document.getElementById("regPassword");
+    const confirmEl = document.getElementById("regPasswordConfirm");
+
+    const nameRes = checkName(nameEl?.value ?? "");
+    const phoneVal = (phoneEl?.value ?? "").trim();
+    const emailRes = checkEmail(emailEl?.value ?? "");
+    const passRes = checkPassword(passEl?.value ?? "");
+    const confirmVal = confirmEl?.value ?? "";
+
+    markField(nameEl, !nameRes.valid);
+    markField(phoneEl, !/^\d{8}$/.test(phoneVal.replace(/\s+/g, "")));
+    markField(emailEl, !emailRes.valid);
+    markField(passEl, !passRes.valid);
+    markField(confirmEl, !confirmVal || (passEl?.value ?? "") !== confirmVal);
+
+    if (!nameRes.valid) {
+      showFeedback(registerFeedbackEl, nameRes.message, true);
+      nameEl?.focus();
+      return;
+    }
+    if (!/^\d{8}$/.test(phoneVal.replace(/\s+/g, ""))) {
+      showFeedback(registerFeedbackEl, "Утасны дугаар 8 оронтой тоо байх ёстой.", true);
+      phoneEl?.focus();
+      return;
+    }
+    if (!emailRes.valid) {
+      showFeedback(registerFeedbackEl, emailRes.message, true);
+      emailEl?.focus();
+      return;
+    }
+    if (!passRes.valid) {
+      showFeedback(registerFeedbackEl, passRes.message, true);
+      passEl?.focus();
+      return;
+    }
+    if ((passEl?.value ?? "") !== confirmVal) {
+      showFeedback(registerFeedbackEl, "Давтан нууц үг таарахгүй байна.", true);
+      confirmEl?.focus();
+      return;
+    }
+
+    const cleanEmail = emailEl.value.trim();
+    const users = getUsers().filter((u) => u.email.toLowerCase() !== cleanEmail.toLowerCase());
+    users.push({
+      name: nameEl.value.trim(),
+      phone: phoneVal,
+      email: cleanEmail,
+      password: passEl.value,
+      createdAt: new Date().toISOString()
+    });
+    saveUsers(users);
+
+    showFeedback(
+      registerFeedbackEl,
+      "Амжилттай бүртгэгдлээ! Шүүлтүүрийн цонх нээгдэж байна...",
+      false
+    );
+    registerFormEl.reset();
+    openFilterPage(cleanEmail);
+  });
+
+  renderFilters();
 });
