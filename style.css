@@ -13,6 +13,18 @@
   --shadow: 0 20px 45px rgba(109, 40, 217, 0.28);
 }
 
+body.light-mode {
+  --bg-page: #f6f2ff;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-soft: #efe7ff;
+  --text-main: #180d2e;
+  --text-muted: #554775;
+  --border: rgba(126, 34, 206, 0.2);
+  --pill-bg: rgba(147, 51, 234, 0.12);
+  --pill-text: #6b21a8;
+  --shadow: 0 18px 40px rgba(109, 40, 217, 0.12);
+}
+
 *,
 *::before,
 *::after {
@@ -66,6 +78,11 @@ img {
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+body.light-mode .glass-header {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 28px rgba(76, 29, 149, 0.12);
 }
 
 .header-inner {
@@ -130,6 +147,11 @@ img {
   background: rgba(168, 85, 247, 0.2);
   color: #f5d0fe;
   font-weight: 600;
+}
+
+body.light-mode .nav-a:hover,
+body.light-mode .nav-a.is-active {
+  color: #6b21a8;
 }
 
 .nav-cta {
@@ -251,6 +273,7 @@ img {
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 11px 18px;
   border-radius: 12px;
   background: rgba(27, 16, 51, 0.72);
@@ -258,7 +281,13 @@ img {
   color: #f8fafc;
   font-weight: 600;
   font-size: 0.9rem;
+  cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.light-mode .btn-outline {
+  background: var(--bg-soft);
+  color: var(--text-main);
 }
 
 .btn-outline:hover {
@@ -323,7 +352,7 @@ img {
 
 .stat-item span {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #b8aed6;
 }
 
 .stat-line {
@@ -338,7 +367,7 @@ img {
 .sub-section {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 50px 24px;
+  padding: 46px 24px;
 }
 
 .products-head {
@@ -460,6 +489,7 @@ img {
   padding: 22px;
   justify-content: space-between;
   background: linear-gradient(160deg, #1d0f3b 0%, #0d071c 100%);
+  color: #f8fafc;
   border-color: rgba(236, 72, 153, 0.45);
 }
 
@@ -514,7 +544,6 @@ img {
 .flip-back h3 {
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--text-main);
 }
 
 .prod-price-row {
@@ -550,7 +579,7 @@ img {
 
 .flip-back p {
   font-size: 0.88rem;
-  color: var(--text-muted);
+  color: #d8cee8;
 }
 
 .back-actions {
@@ -659,7 +688,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .form-field label {
@@ -682,6 +711,13 @@ img {
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.light-mode .form-field input,
+body.light-mode .form-field select,
+body.light-mode .form-field textarea {
+  background: #ffffff;
+  color: var(--text-main);
 }
 
 .form-field input:focus,
@@ -714,6 +750,10 @@ img {
   background: linear-gradient(180deg, rgba(24, 11, 46, 0.55), rgba(7, 3, 18, 0.96));
   border-top: 1px solid var(--border);
   padding: 54px 24px;
+}
+
+body.light-mode .contact-band {
+  background: linear-gradient(180deg, rgba(239, 231, 255, 0.65), rgba(246, 242, 255, 0.98));
 }
 
 .contact-grid {
@@ -815,6 +855,10 @@ img {
   background: #06030f;
 }
 
+body.light-mode .foot-bar {
+  background: #ede6ff;
+}
+
 .up-fab {
   position: fixed;
   right: 20px;
@@ -831,6 +875,7 @@ img {
   box-shadow: 0 10px 24px rgba(168, 85, 247, 0.45);
   z-index: 50;
 }
+
 .prod-card.is-hidden {
   display: none;
 }
@@ -839,7 +884,8 @@ img {
   color: #f472b6;
   border-color: #f472b6;
 }
-/* НЭВТРЭХ ЦЭС (LOGIN MODAL) */
+
+/* НЭВТРЭХ ЦЭС (MODAL & CARD НЭГДСЭН ЗАГВАР) */
 .nav-login {
   border: 1px solid var(--border);
   background: var(--bg-soft);
@@ -877,8 +923,9 @@ img {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 430px;
-  background: #140b29;
+  max-width: 440px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px;
@@ -906,59 +953,20 @@ img {
   background: var(--bg-soft);
   color: var(--text-main);
   font-size: 0.95rem;
+  line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .login-close:hover {
   border-color: #ec4899;
   color: #f472b6;
 }
- /* НЭВТРЭХ ХЭСЭГ (CARD ЗАГВАР) */
-.login-box {
-  max-width: 680px;
-  margin: 0 auto;
-  background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 32px 30px;
-  box-shadow: var(--shadow);
-}
 
-.login-box-head {
-  margin-bottom: 22px;
-}
-
-.login-box-head h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.login-box-head p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-.login-box .form-field {
-  margin-bottom: 18px;
-}
-
-.login-box .btn-primary {
-  margin-top: 6px;
-}
-
-@media (max-width: 600px) {
-  .login-box {
-    padding: 24px 18px;
-    border-radius: 18px;
-  }
-}
-/* НЭВТРЭХ ЦЭС (CARD ХЭМЖЭЭ & ЗАЙ) */
 #login-section.sub-section {
   max-width: 720px;
   margin: 0 auto;
-  padding: 44px 20px 64px;
+  padding: 40px 20px 24px;
 }
 
 .login-box {
@@ -968,8 +976,8 @@ img {
   background: var(--bg-card);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 28px 26px;
+  border-radius: 24px;
+  padding: 30px 28px;
   box-shadow: var(--shadow);
 }
 
@@ -978,7 +986,7 @@ img {
 }
 
 .login-box-head h2 {
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   font-weight: 800;
   margin-bottom: 6px;
 }
@@ -988,11 +996,10 @@ img {
   color: var(--text-muted);
 }
 
-.login-box .form-field {
-  margin-bottom: 16px;
+.login-box .btn-primary {
+  margin-top: 6px;
 }
 
-/* Хөтчийн цагаан autofill дэвсгэрийг хар нил ягаан болгох */
 .login-box input:-webkit-autofill,
 .login-box input:-webkit-autofill:hover,
 .login-box input:-webkit-autofill:focus {
@@ -1001,27 +1008,22 @@ img {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-.login-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-  color: var(--text-main);
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
 @media (max-width: 600px) {
   .login-box {
-    padding: 22px 16px;
+    padding: 22px 18px;
     border-radius: 18px;
   }
 }
+
 /* 3 ДАВХАР ШҮҮЛТҮҮРИЙН ХЯНАЛТ */
+#filter-tracker.sub-section {
+  max-width: 1088px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
 .filter-panel {
+  width: 100%;
   max-width: 1040px;
   margin: 0 auto;
   background: var(--bg-card);
@@ -1076,6 +1078,11 @@ img {
   font-size: 0.88rem;
 }
 
+body.light-mode .filter-date-box input[type="date"] {
+  background: #ffffff;
+  color: var(--text-main);
+}
+
 .user-dash {
   background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(236, 72, 153, 0.14));
   border: 1px solid rgba(236, 72, 153, 0.45);
@@ -1108,6 +1115,10 @@ img {
   margin-bottom: 6px;
 }
 
+body.light-mode .dash-badge {
+  color: #831843;
+}
+
 .btn-sm {
   padding: 7px 14px;
   font-size: 0.8rem;
@@ -1122,16 +1133,30 @@ img {
   border: 1px solid var(--border);
 }
 
+body.light-mode .alert-banner {
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .alert-banner.is-due {
   border-color: #fb7185;
   color: #fecdd3;
   background: rgba(190, 18, 60, 0.24);
 }
 
+body.light-mode .alert-banner.is-due {
+  color: #9f1239;
+  background: rgba(254, 205, 211, 0.55);
+}
+
 .alert-banner.is-ok {
   border-color: #34d399;
   color: #a7f3d0;
   background: rgba(5, 150, 105, 0.2);
+}
+
+body.light-mode .alert-banner.is-ok {
+  color: #065f46;
+  background: rgba(167, 243, 208, 0.55);
 }
 
 .filter-cards-grid {
@@ -1152,6 +1177,10 @@ img {
   gap: 14px;
 }
 
+body.light-mode .f-card {
+  background: #ffffff;
+}
+
 .f-card.is-due {
   border-color: #fb7185;
   box-shadow: 0 12px 28px rgba(244, 63, 94, 0.2);
@@ -1166,6 +1195,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 6px;
 }
 
 .f-step {
@@ -1173,6 +1203,10 @@ img {
   font-weight: 800;
   color: #e879f9;
   letter-spacing: 0.04em;
+}
+
+body.light-mode .f-step {
+  color: #9333ea;
 }
 
 .f-status-pill {
@@ -1187,14 +1221,26 @@ img {
   color: #fda4af;
 }
 
+body.light-mode .f-status-pill.due {
+  color: #be123c;
+}
+
 .f-status-pill.soon {
   background: rgba(245, 158, 11, 0.2);
   color: #fde68a;
 }
 
+body.light-mode .f-status-pill.soon {
+  color: #92400e;
+}
+
 .f-status-pill.ok {
   background: rgba(168, 85, 247, 0.2);
   color: #e9d5ff;
+}
+
+body.light-mode .f-status-pill.ok {
+  color: #6b21a8;
 }
 
 .f-card h3 {
@@ -1211,7 +1257,7 @@ img {
 .f-msg {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-main);
 }
 
 .btn-renew-filter {
