@@ -1,6 +1,7 @@
 (function () {
   const API = './php-lab14/api/store_extended.php';
   const SAVED_KEY = 'bilig_saved_products_v1';
+  const HEART_SAVED_KEY = 'bilig_heart_saved_v1';
   const fmtMnt = (n) => Number(n || 0).toLocaleString('mn-MN') + ' ₮';
 
   function injectTopNav() {
@@ -158,7 +159,7 @@
       const ids = getSavedIds();
       document.getElementById('bwProducts').innerHTML = products
         .map((p) => {
-          const finalP = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
+          const finalP = Math.round((Number(p.price_mnt) * (100 - Number(p.discount_percent || 0))) / 100);
           const savedP = Number(p.price_mnt) - finalP;
           const isSaved = ids.includes(Number(p.id));
           return `
@@ -236,56 +237,233 @@
     renderRecs(state?.filter_records || []);
   }
 
+  function injectAdminLoginButtonBesideAuthTabs() {
+    if (document.getElementById('biligAdminTabBtn')) return;
+
+    const allButtons = Array.from(document.querySelectorAll('button, a'));
+    const loginTab = allButtons.find((el) =>
+      (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Нэвтрэх')
+    );
+    const registerTab = allButtons.find((el) =>
+      (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Бүртгүүлэх')
+    );
+
+    const adminBtn = document.createElement('button');
+    adminBtn.id = 'biligAdminTabBtn';
+    adminBtn.type = 'button';
+    adminBtn.textContent = '🛡️ Админаар нэвтрэх';
+    adminBtn.style.cssText = [
+      'padding:12px 18px',
+      'border-radius:14px',
+      'border:1px solid rgba(236,72,153,0.45)',
+      'background:linear-gradient(135deg,#ec4899,#8b5cf6)',
+      'color:#ffffff',
+      'font-weight:700',
+      'font-size:14px',
+      'cursor:pointer',
+      'white-space:nowrap',
+      'box-shadow:0 6px 20px rgba(236,72,153,0.28)',
+      'transition:transform 0.15s ease,opacity 0.2s ease',
+    ].join(';');
+
+    adminBtn.addEventListener('click', () => {
+      window.location.href = './admin-login.html';
+    });
+
+    if (registerTab && registerTab.parentElement) {
+      const parent = registerTab.parentElement;
+      parent.style.display = 'flex';
+      parent.style.flexWrap = 'wrap';
+      parent.style.gap = '10px';
+      parent.style.alignItems = 'center';
+      registerTab.insertAdjacentElement('afterend', adminBtn);
+    } else if (loginTab && loginTab.parentElement) {
+      loginTab.insertAdjacentElement('afterend', adminBtn);
+    }
+  }
+
+  function getHeartSavedItems() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(HEART_SAVED_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setHeartSavedItems(items) {
+    localStorage.setItem(HEART_SAVED_KEY, JSON.stringify(items));
+  }
+
+  function renderHeartSavedPanel() {
+    const items = getHeartSavedItems();
+    let panel = document.getElementById('biligHeartSavedPanel');
+
+    if (!panel) {
+      panel = document.createElement('section');
+      panel.id = 'biligHeartSavedPanel';
+      panel.style.cssText = [
+        'max-width:1180px',
+        'margin:18px auto 36px',
+        'padding:18px 20px',
+        'border-radius:18px',
+        'background:rgba(255,255,255,0.94)',
+        'color:#1e2442',
+        'border:1px solid rgba(139,92,246,0.28)',
+        'box-shadow:0 12px 30px rgba(30,20,60,0.16)',
+        'font-family:system-ui,-apple-system,sans-serif',
+      ].join(';');
+      document.body.appendChild(panel);
+    }
+
+    if (items.length === 0) {
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>♥ Хадгалсан бүтээгдэхүүн (0)</strong>
+          <span style="font-size:13px;color:#556080;">Картын баруун дээд зүрх (♡) дээр дарж бүтээгдэхүүн хадгална уу.</span>
+        </div>
+      `;
+      return;
+    }
+
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <strong>♥ Хадгалсан бүтээгдэхүүн (${items.length})</strong>
+        <button id="clearHeartSavedBtn" type="button" style="padding:6px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#1e2442;cursor:pointer;font-weight:600;font-size:12px;">Бүгдийг цэвэрлэх</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        ${items
+          .map(
+            (it, idx) => `
+            <div style="padding:10px 12px;border-radius:12px;background:#f8f7ff;border:1px solid rgba(139,92,246,0.2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div style="font-weight:700;font-size:14px;">${it.title}</div>
+                <div style="font-size:13px;color:#8b5cf6;font-weight:700;">${it.price || ''}</div>
+              </div>
+              <button type="button" data-remove-heart="${idx}" style="padding:5px 9px;border-radius:8px;border:none;background:#ffe3e3;color:#c92a2a;cursor:pointer;font-weight:700;font-size:12px;">✕</button>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+
+    const clearBtn = document.getElementById('clearHeartSavedBtn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        setHeartSavedItems([]);
+        syncHeartButtonsUI();
+        renderHeartSavedPanel();
+      });
+    }
+
+    panel.querySelectorAll('[data-remove-heart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-remove-heart'));
+        const next = getHeartSavedItems().filter((_, i) => i !== idx);
+        setHeartSavedItems(next);
+        syncHeartButtonsUI();
+        renderHeartSavedPanel();
+      });
+    });
+  }
+
+  function extractCardInfo(heartEl, index) {
+    const card =
+      heartEl.closest('article, .card, .product-card, .item, [class*="card"]') ||
+      heartEl.parentElement?.parentElement ||
+      document.body;
+
+    const heading = card.querySelector('h1, h2, h3, h4, .title, [class*="title"]');
+    const title = (heading?.textContent || '').trim() || `Бүтээгдэхүүн #${index + 1}`;
+
+    const textLines = (card.innerText || '')
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const priceLine = textLines.find((line) => line.includes('₮') || line.toLowerCase().includes('mnt')) || '';
+
+    return {
+      key: `${title}__${priceLine}__${index}`,
+      title,
+      price: priceLine,
+    };
+  }
+
+  function findHeartTargets() {
+    const candidates = Array.from(document.querySelectorAll('button, [role="button"], span, i, svg, a'));
+    const hearts = [];
+
+    candidates.forEach((el) => {
+      if (el.closest('#biligPortalBar, #biligQuickWidget, #biligHeartSavedPanel')) return;
+      const txt = (el.textContent || '').trim();
+      const aria = ((el.getAttribute('aria-label') || '') + ' ' + (el.className || '')).toLowerCase();
+      const isHeartText = txt === '♡' || txt === '♥' || txt === '❤';
+      const isHeartAttr = aria.includes('heart') || aria.includes('favorite') || aria.includes('wish') || aria.includes('save');
+
+      if (isHeartText || isHeartAttr) {
+        const target =
+          el.tagName.toLowerCase() === 'svg' || el.tagName.toLowerCase() === 'path'
+            ? el.closest('button, [role="button"], a') || el.parentElement
+            : el;
+        if (target && !hearts.includes(target)) {
+          hearts.push(target);
+        }
+      }
+    });
+
+    return hearts;
+  }
+
+  function syncHeartButtonsUI() {
+    const savedKeys = new Set(getHeartSavedItems().map((x) => x.key));
+    const hearts = findHeartTargets();
+
+    hearts.forEach((btn, idx) => {
+      const info = extractCardInfo(btn, idx);
+      const isSaved = savedKeys.has(info.key);
+      btn.style.cursor = 'pointer';
+      btn.style.color = isSaved ? '#ec4899' : '';
+      if (btn.textContent && (btn.textContent.trim() === '♡' || btn.textContent.trim() === '♥')) {
+        btn.textContent = isSaved ? '♥' : '♡';
+      }
+    });
+  }
+
+  function enableHeartButtons() {
+    const hearts = findHeartTargets();
+    hearts.forEach((btn, idx) => {
+      if (btn.dataset.biligHeartBound === '1') return;
+      btn.dataset.biligHeartBound = '1';
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const info = extractCardInfo(btn, idx);
+        const current = getHeartSavedItems();
+        const existsIdx = current.findIndex((x) => x.key === info.key);
+
+        if (existsIdx >= 0) {
+          current.splice(existsIdx, 1);
+        } else {
+          current.push(info);
+        }
+
+        setHeartSavedItems(current);
+        syncHeartButtonsUI();
+        renderHeartSavedPanel();
+      });
+    });
+
+    syncHeartButtonsUI();
+    renderHeartSavedPanel();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     injectTopNav();
     injectQuickWidget();
+    injectAdminLoginButtonBesideAuthTabs();
+    enableHeartButtons();
   });
-  function injectAdminLoginButtonBesideAuthTabs() {
-  if (document.getElementById('biligAdminTabBtn')) return;
-
-  const allButtons = Array.from(document.querySelectorAll('button, a'));
-  const loginTab = allButtons.find((el) =>
-    (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Нэвтрэх')
-  );
-  const registerTab = allButtons.find((el) =>
-    (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Бүртгүүлэх')
-  );
-
-  const adminBtn = document.createElement('button');
-  adminBtn.id = 'biligAdminTabBtn';
-  adminBtn.type = 'button';
-  adminBtn.textContent = '🛡️ Админаар нэвтрэх';
-  adminBtn.style.cssText = [
-    'padding:12px 18px',
-    'border-radius:14px',
-    'border:1px solid rgba(236,72,153,0.45)',
-    'background:linear-gradient(135deg,#ec4899,#8b5cf6)',
-    'color:#ffffff',
-    'font-weight:700',
-    'font-size:14px',
-    'cursor:pointer',
-    'white-space:nowrap',
-    'box-shadow:0 6px 20px rgba(236,72,153,0.28)',
-    'transition:transform 0.15s ease,opacity 0.2s ease'
-  ].join(';');
-
-  adminBtn.addEventListener('click', () => {
-    window.location.href = './admin-login.html';
-  });
-
-  if (registerTab && registerTab.parentElement) {
-    const parent = registerTab.parentElement;
-    parent.style.display = 'flex';
-    parent.style.flexWrap = 'wrap';
-    parent.style.gap = '10px';
-    parent.style.alignItems = 'center';
-    registerTab.insertAdjacentElement('afterend', adminBtn);
-  } else if (loginTab && loginTab.parentElement) {
-    loginTab.insertAdjacentElement('afterend', adminBtn);
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  injectAdminLoginButtonBesideAuthTabs();
-});
 })();
