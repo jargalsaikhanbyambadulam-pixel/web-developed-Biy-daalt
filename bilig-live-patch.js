@@ -159,4 +159,173 @@
     hookLab9Forms();
     renderMissingSearchSection();
   });
+  (function () {
+  const REVIEW_STORAGE_KEY = 'bilig_product_reviews_v1';
+
+  function loadReviews() {
+    try {
+      const data = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '{}');
+      return data && typeof data === 'object' ? data : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveReviews(all) {
+    localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(all));
+  }
+
+  function getCardKey(card, idx) {
+    const titleEl = card.querySelector('h2, h3, h4, .title, [class*="title"]');
+    const title = (titleEl?.textContent || '').trim() || `product_${idx}`;
+    return title.toLowerCase().replace(/\s+/g, '_');
+  }
+
+  function findProductCards() {
+    const cards = [];
+    document.querySelectorAll('article, .product-card, .card, [class*="product"], [class*="card"]').forEach((el) => {
+      if (el.closest('#biligReviewWidgetsHost')) return;
+      const hasImg = !!el.querySelector('img');
+      const hasPrice = (el.textContent || '').includes('₮');
+      if (hasImg && hasPrice && el.offsetHeight > 180 && el.offsetWidth > 160) {
+        cards.push(el);
+      }
+    });
+    return cards;
+  }
+
+  function attachReviewsToAllCards() {
+    const allReviews = loadReviews();
+    const cards = findProductCards();
+
+    cards.forEach((card, idx) => {
+      const key = getCardKey(card, idx);
+      if (!allReviews[key]) {
+        allReviews[key] = {
+          rating: 5,
+          comments: [],
+        };
+      }
+
+      let widget = card.querySelector('.bilig-card-review-box');
+      if (!widget) {
+        widget = document.createElement('div');
+        widget.className = 'bilig-card-review-box';
+        widget.style.cssText = [
+          'margin-top:12px',
+          'padding:10px 12px',
+          'border-radius:14px',
+          'background:rgba(255,255,255,0.06)',
+          'border:1px solid rgba(168,85,247,0.28)',
+          'font-size:12px',
+        ].join(';');
+        card.appendChild(widget);
+      }
+
+      // Картын доторх холбоос/товчлуур дээр дарахад дэлгэрэнгүй цонх руу үсрэхээс сэргийлэх
+      if (!widget.dataset.stopBubble) {
+        widget.dataset.stopBubble = '1';
+        ['click', 'mousedown', 'pointerdown', 'keydown'].forEach((evt) => {
+          widget.addEventListener(evt, (e) => e.stopPropagation());
+        });
+      }
+
+      const item = allReviews[key];
+      const currentRating = Number(item.rating || 5);
+      const comments = Array.isArray(item.comments) ? item.comments : [];
+
+      const starsHtml = [1, 2, 3, 4, 5]
+        .map(
+          (star) => `
+          <button type="button" data-star="${star}" title="${star} од"
+            style="background:none;border:none;padding:0 2px;font-size:17px;line-height:1;cursor:pointer;color:${
+              star <= currentRating ? '#facc15' : '#94a3b8'
+            };">★</button>
+        `
+        )
+        .join('');
+
+      const commentsHtml =
+        comments.length === 0
+          ? '<div style="opacity:0.7;font-size:11px;margin-top:6px;">Одоогоор сэтгэгдэл алга. Анхны үнэлгээг үлдээгээрэй!</div>'
+          : `<div style="margin-top:7px;max-height:86px;overflow-y:auto;display:grid;gap:5px;">
+              ${comments
+                .slice()
+                .reverse()
+                .map(
+                  (c) => `
+                  <div style="padding:5px 8px;border-radius:8px;background:rgba(139,92,246,0.12);font-size:11px;line-height:1.35;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="color:#e879f9;">${c.author || 'Хэрэглэгч'}</strong>
+                      <span style="color:#facc15;font-size:11px;">${'★'.repeat(c.stars || 5)}</span>
+                    </div>
+                    <div style="margin-top:2px;">${c.text}</div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>`;
+
+      widget.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;">${starsHtml}</div>
+          <span style="font-size:11px;font-weight:700;opacity:0.85;">${currentRating}.0 / 5 (${comments.length})</span>
+        </div>
+
+        <form class="bilig-comment-form" style="display:flex;gap:5px;margin-top:8px;">
+          <input type="text" placeholder="Коммент бичих..." required
+            style="flex:1;min-width:0;padding:6px 9px;border-radius:9px;border:1px solid rgba(168,85,247,0.35);background:rgba(15,23,42,0.55);color:inherit;font-size:12px;" />
+          <button type="submit"
+            style="padding:6px 10px;border-radius:9px;border:none;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap;">
+            Илгээх
+          </button>
+        </form>
+
+        ${commentsHtml}
+      `;
+
+      widget.querySelectorAll('[data-star]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const chosen = Number(btn.getAttribute('data-star'));
+          const latest = loadReviews();
+          if (!latest[key]) latest[key] = { rating: chosen, comments: [] };
+          latest[key].rating = chosen;
+          saveReviews(latest);
+          attachReviewsToAllCards();
+        });
+      });
+
+      const form = widget.querySelector('.bilig-comment-form');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const input = form.querySelector('input');
+        const text = (input?.value || '').trim();
+        if (!text) return;
+
+        const latest = loadReviews();
+        if (!latest[key]) latest[key] = { rating: currentRating, comments: [] };
+        latest[key].comments.push({
+          author: 'Хэрэглэгч',
+          stars: latest[key].rating || 5,
+          text,
+          date: new Date().toISOString().slice(0, 10),
+        });
+        saveReviews(latest);
+        attachReviewsToAllCards();
+      });
+    });
+  }
+
+  const observer = new MutationObserver(attachReviewsToAllCards);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachReviewsToAllCards);
+  } else {
+    attachReviewsToAllCards();
+  }
+})();
 })();
