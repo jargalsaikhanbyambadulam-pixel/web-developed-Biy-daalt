@@ -466,4 +466,50 @@
     injectAdminLoginButtonBesideAuthTabs();
     enableHeartButtons();
   });
+
+  function injectSmoothGradientStyles() {
+    if (document.getElementById('biligInjectedGradientStyle')) return;
+
+    const style = document.createElement('style');
+    style.id = 'biligInjectedGradientStyle';
+    style.textContent = `
+      #biligPortalBar {
+        background: linear-gradient(90deg, rgba(37, 56, 140, 0.92), rgba(110, 66, 193, 0.92), rgba(219, 74, 152, 0.92)) !important;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+      }
+
+      #biligQuickWidget,
+      #biligHeartSavedPanel {
+        background: linear-gradient(135deg, rgba(240, 244, 255, 0.95), rgba(250, 238, 252, 0.95)) !important;
+        border: 1px solid rgba(139, 92, 246, 0.28) !important;
+        box-shadow: 0 16px 36px rgba(58, 46, 120, 0.16) !important;
+      }
+
+      #biligAdminTabBtn {
+        background: linear-gradient(135deg, #4f6ef7, #9b5de5, #f15bb5) !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+        box-shadow: 0 8px 22px rgba(155, 93, 229, 0.35) !important;
+      }
+
+      .cal-day.replaced {
+        background: rgba(34, 197, 94, 0.16) !important;
+        border-color: rgba(22, 163, 74, 0.55) !important;
+      }
+
+      .cal-day.overdue {
+        background: rgba(239, 68, 68, 0.16) !important;
+        border-color: rgba(220, 38, 38, 0.55) !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    injectSmoothGradientStyles();
+    injectTopNav();
+    injectQuickWidget();
+    injectAdminLoginButtonBesideAuthTabs();
+    enableHeartButtons();
+  });
 })();
