@@ -1,4 +1,79 @@
-<script>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Билиг Ус — Админ хяналтын самбар</title>
+  <link rel="stylesheet" href="./bilig-theme.css" />
+  <script src="./bilig-nav-inject.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Билиг Ус — Админ хяналтын самбар</strong>
+    <nav class="nav-links">
+      <a href="./index.html">Нүүр</a>
+      <a href="./filter.html">Шүүлт</a>
+      <a href="./lottery.html">Сугалаа</a>
+      <a href="./user-portal.html">Хэрэглэгч</a>
+      <a class="active" href="./admin-portal.html">Админ</a>
+      <button id="logoutBtn" type="button" class="btn btn-secondary">Гарах</button>
+    </nav>
+  </header>
+
+  <main id="adminMain" class="container" style="display:none;">
+    <!-- 1. Ганцхан календар: Ногоон = Сольсон, Улаан = Солиогүй -->
+    <section class="glass-card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">Шүүлтүүр солих нэгдсэн календар</h2>
+          <p style="margin:4px 0 0; font-size:14px;">
+            <span style="color:var(--ok); font-weight:700;">■ Ногоон: Сольсон</span> ·
+            <span style="color:var(--warn); font-weight:700;">■ Улаан: Солиогүй / Хугацаатай</span>
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <strong id="calMonthLabel"></strong>
+          <button id="adminTryBtn" type="button" class="btn">Хугацаа болсон хүмүүст мэдэгдэл илгээх (Try)</button>
+        </div>
+      </div>
+      <div id="adminCalendar" class="cal-grid"></div>
+    </section>
+
+    <!-- 2. Хэрэглэгчийн шүүлтүүр солих мэдээлэл (Админ цонхонд тод харагдах хэсэг) -->
+    <section class="glass-card" style="margin-bottom:20px;">
+      <h2 style="margin-top:0;">Хэрэглэгчдийн шүүлтүүр авсан & сольсон мэдээлэл</h2>
+      <div id="adminUsersList"></div>
+    </section>
+
+    <!-- 3. Бараа бүтээгдэхүүн нэмэх ба устгах -->
+    <section class="glass-card" style="margin-bottom:20px;">
+      <h2 style="margin-top:0;">Бараа бүтээгдэхүүн нэмэх / устгах</h2>
+      <form id="addProdForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px;">
+        <input id="pTitle" type="text" placeholder="Бүтээгдэхүүний нэр" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="pPrice" type="number" placeholder="Үнэ (₮)" value="45000" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="pDisc" type="number" placeholder="Хямдрал (%)" value="10" style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <input id="pDays" type="number" placeholder="Солих хоног" value="120" style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
+        <button type="submit" class="btn">+ Нэмэх</button>
+      </form>
+      <div id="adminProductsList"></div>
+    </section>
+
+    <!-- 4. Захиалгын хүргэлт & Хаяг -->
+    <section class="glass-card" style="margin-bottom:20px;">
+      <h2 style="margin-top:0;">Захиалгын хүргэлт & Хаяг</h2>
+      <div id="adminOrdersList"></div>
+    </section>
+
+    <!-- 5. Хүсэлтүүдийн хэсэг & Илгээгдсэн мэдэгдлийн лог -->
+    <section class="glass-card">
+      <h2 style="margin-top:0;">Хүсэлтүүдийн хэсэг & Мэдэгдлийн лог</h2>
+      <div id="adminRequestsList"></div>
+      <h3 style="margin-top:16px;">Илгээгдсэн мэдэгдлүүд (Имэйл / Утас)</h3>
+      <div id="adminOutboxList"></div>
+    </section>
+  </main>
+
+  <script>
     const API = './php-lab14/api/store_extended.php';
     const AUTH = './php-lab14/api/auth.php';
     let state = null;
@@ -24,7 +99,15 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const d = await res.json();
+      const text = await res.text();
+      let d;
+      try {
+        d = JSON.parse(text);
+      } catch {
+        showAdminNotice('Серверээс буруу форматтай хариу ирлээ.', true);
+        return { ok: false };
+      }
+
       if (!res.ok || !d.ok) {
         showAdminNotice(d.error || `Үйлдэл амжилтгүй (HTTP ${res.status})`, true);
         if (res.status === 403) {
@@ -55,7 +138,7 @@
         if (dayRecs.some(r => r.status !== 'replaced')) cls += ' overdue';
         else if (dayRecs.some(r => r.status === 'replaced')) cls += ' replaced';
         const chips = dayRecs.map(r =>
-          `<div style="font-size:11px; font-weight:700;">${r.user_name} (${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй'})</div>`
+          `<div style="font-size:11px; margin-top:3px; font-weight:700;">${r.user_name} (${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй'})</div>`
         ).join('');
         html += `<div class="${cls}"><strong>${d}</strong>${chips}</div>`;
       }
@@ -63,39 +146,56 @@
     }
 
     function renderAll() {
+      if (!state) return;
       renderCalendar();
+
       document.getElementById('adminProductsList').innerHTML = (state.products || []).map(p => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
           <span><strong>${p.title}</strong> — ${fmtMnt(p.price_mnt)} (-${p.discount_percent}%)</span>
           <button type="button" class="btn btn-secondary" onclick="postStore({action:'delete_product', id:${p.id}}).then(() => showAdminNotice('Бараа устгагдлаа.'))">Устгах</button>
         </div>
       `).join('');
 
-      document.getElementById('adminUsersList').innerHTML = (state.filter_records || []).map(r => `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
-          <div>
-            <strong>${r.user_name}</strong> (${r.phone} / ${r.email}) — <em>${r.filter_title}</em> · Солих өдөр: <strong>${r.next_replace_date}</strong> ·
-            <strong style="color:${r.status === 'replaced' ? 'var(--ok)' : 'var(--warn)'}">${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй'}</strong>
+      document.getElementById('adminUsersList').innerHTML = (state.filter_records || []).map(r => {
+        const isReplaced = r.status === 'replaced';
+        const viaText = Array.isArray(r.reminded_via) && r.reminded_via.length ? r.reminded_via.join(', ') : 'Илгээгээгүй';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <strong>${r.user_name}</strong> (${r.phone} / ${r.email}) — <em>${r.filter_title}</em><br/>
+              <small>
+                Авсан: <strong>${r.purchased_at}</strong> · Дараагийн солих: <strong>${r.next_replace_date}</strong> · Сануулга: <strong>${viaText}</strong> ·
+                Төлөв: <strong style="color:${isReplaced ? 'var(--ok)' : 'var(--warn)'}">${isReplaced ? 'Сольсон (Ногоон)' : 'Солиогүй (Улаан)'}</strong>
+              </small>
+            </div>
+            <button type="button" class="btn" onclick="postStore({action:'toggle_replace_status', record_id:${r.id}}).then(() => showAdminNotice('Хэрэглэгчийн солих төлөв шинэчлэгдлээ.'))">
+              ${isReplaced ? 'Солиогүй болгох' : 'Сольсон болгох'}
+            </button>
           </div>
-          <button type="button" class="btn" onclick="postStore({action:'toggle_replace_status', record_id:${r.id}}).then(() => showAdminNotice('Солилтын төлөв шинэчлэгдлээ.'))">Төлөв сэлгэх</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       document.getElementById('adminOrdersList').innerHTML = (state.orders || []).map(o => `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
           <div>
             <strong>#${o.id} ${o.customer}</strong> (${o.phone}) — Хаяг: <strong>${o.address}</strong> — ${fmtMnt(o.total_mnt)} — <em>${o.delivery_status}</em>
           </div>
-          <button type="button" class="btn btn-secondary" onclick="postStore({action:'update_delivery', order_id:${o.id}, delivery_status:'Хүргэгдсэн'}).then(() => showAdminNotice('Хүргэлтийн төлөв шинэчлэгдлээ.'))">Хүргэгдсэн болгох</button>
+          <button type="button" class="btn btn-secondary" onclick="postStore({action:'update_delivery', order_id:${o.id}, delivery_status:'Хүргэгдсэн'}).then(() => showAdminNotice('Хүргэлтийн төлөв шинэчлэгдлээ.'))">
+            Хүргэгдсэн болгох
+          </button>
         </div>
       `).join('');
 
       document.getElementById('adminRequestsList').innerHTML = (state.requests || []).map(req => `
-        <div style="padding:6px 0;"><strong>${req.contact}</strong> (${req.created_at}): ${req.message}</div>
+        <div style="padding:6px 0; border-bottom:1px solid var(--border);">
+          <strong>${req.contact}</strong> (${req.created_at}): ${req.message}
+        </div>
       `).join('');
 
-      document.getElementById('adminOutboxList').innerHTML = (state.notifications_outbox || []).slice(-6).reverse().map(m => `
-        <div style="padding:6px 0; font-size:13px;"><strong>[${m.channel} → ${m.target}]</strong> ${m.message}</div>
+      document.getElementById('adminOutboxList').innerHTML = (state.notifications_outbox || []).slice(-8).reverse().map(m => `
+        <div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
+          <strong>[${m.channel} → ${m.target}]</strong> ${m.message} <small style="color:var(--muted);">(${m.sent_at})</small>
+        </div>
       `).join('');
     }
 
@@ -108,7 +208,7 @@
         discount_percent: Number(document.getElementById('pDisc').value),
         interval_days: Number(document.getElementById('pDays').value),
       });
-      if (d.ok) {
+      if (d && d.ok) {
         e.target.reset();
         showAdminNotice('Шинэ бараа амжилттай нэмэгдлээ!');
       }
@@ -116,7 +216,7 @@
 
     document.getElementById('adminTryBtn').addEventListener('click', async () => {
       const d = await postStore({ action: 'try_due_notifications' });
-      if (d.ok) {
+      if (d && d.ok) {
         showAdminNotice(`Туршилт амжилттай: ${d.dispatched_count} мэдэгдэл илгээгдлээ!`);
       }
     });
@@ -145,3 +245,5 @@
       renderAll();
     })();
   </script>
+</body>
+</html>
