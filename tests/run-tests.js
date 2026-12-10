@@ -1,7 +1,7 @@
-import { sleep, withTimeout, retry } from "../js/asyncPrimitives.js";
-import { checkLotteryNumberApi } from "../js/mockApi.js";
-import { checkOne, mapLimit, checkMany } from "../js/lotteryChecker.js";
-import { setBusy, showResult, createOnSubmit } from "../js/lotteryPage.js";
+import { sleep, withTimeout, retry } from "../assets/js/labs/asyncPrimitives.js";
+import { checkLotteryNumberApi } from "../assets/js/labs/mockApi.js";
+import { checkOne, mapLimit, checkMany } from "../assets/js/labs/lotteryChecker.js";
+import { setBusy, showResult, createOnSubmit } from "../assets/js/labs/lotteryPage.js";
 
 let passed = 0;
 let failed = 0;

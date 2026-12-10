@@ -1,35 +1,110 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Лаб 12 — Сугалааны дугаар шалгагч</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Сугалаа — Билэг ус</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <!-- Theme-ийг хуудас зурагдахаас өмнө хэрэглэнэ -->
+  <script src="./assets/js/common.js"></script>
 </head>
-<body class="lot-page">
-  <main class="lot-card">
-    <h1>Сугалааны дугаар шалгагч</h1>
-    <p class="lot-sub">6 оронтой дугааруудыг таслал эсвэл зайгаар тусгаарлан оруулна уу.</p>
+<body data-page="lottery" class="lottery-page">
+  <div class="site-wrapper">
+    <!-- ===== ТОЛГОЙ ЦЭС (бүх хуудсанд ижил) ===== -->
+    <header class="site-header">
+      <a href="./index.html" class="brand" aria-label="Билэг ус — нүүр">
+        <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+        <span class="brand-text"><strong>Билэг ус</strong><small>Цэвэр усаа хайрлая!</small></span>
+      </a>
 
-    <form id="lotteryForm" class="lot-form">
-      <label for="lotteryCodesInput">Сугалааны дугаарууд</label>
-      <input
-        id="lotteryCodesInput"
-        name="codes"
-        type="text"
-        placeholder="Жишээ: 104829 773910 123"
-        autocomplete="off"
-      />
-      <div class="lot-actions">
-        <button id="lotterySubmitBtn" type="submit">Шалгах</button>
-        <button id="lotteryCancelBtn" type="button" disabled>Цуцлах</button>
+      <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+        <a href="./index.html#products" data-page="products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty" data-page="loyalty">Оноо & Купон</a>
+        <a href="./lottery.html" data-page="lottery">Сугалаа</a>
+        <a href="./filter.html" data-page="filter">Шүүлтүүр</a>
+        <a href="./index.html#about" data-page="about">Бидний тухай</a>
+        <a href="./index.html#contact" data-page="contact">Холбоо барих</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" data-theme-toggle aria-label="Dark / Light горим солих" aria-pressed="false">
+          <span class="dot" aria-hidden="true">☾</span><span class="label">Dark</span>
+        </button>
+        <a href="./user-portal.html" class="profile-btn" data-page="user" title="Миний профайл">👤 <span>Миний про</span></a>
+        <a href="./index.html#login-section" class="btn-outline btn-sm">Нэвтрэх</a>
+        <a href="./index.html#order-section" class="btn btn-sm hide-sm">Захиалах</a>
+        <button type="button" class="nav-toggle" aria-label="Цэс нээх" aria-controls="mainNav" aria-expanded="false">☰</button>
       </div>
-    </form>
+    </header>
 
-    <section id="lotteryResult" aria-live="polite" class="lot-result"></section>
-    <p id="lotteryBench" class="lot-bench"></p>
-  </main>
+    <main class="sub-section lot-main">
+      <div class="lot-hero">
+        <span class="badge-pill">Оноогоор сугалаа</span>
+        <h2>Азын сугалаа</h2>
+        <p>Нэг удаа эргүүлэхэд <b id="lotCostText">100</b> оноо. Нэмэлт оноо, хөнгөлөлтийн купон, үнэгүй шүүлтүүр солих эрх хожоорой!</p>
+      </div>
 
-  <script type="module" src="js/lotteryPage.js"></script>
+      <div class="lot-layout">
+        <div>
+          <div id="lotGrid" class="lot-grid" aria-label="Шагналууд"></div>
+          <div id="lotAdmin" class="bilig-panel lot-admin" hidden></div>
+        </div>
+
+        <aside class="bilig-panel lot-side">
+          <form id="lotPhoneForm" class="loy-lookup" novalidate>
+            <input id="lotPhone" class="bw-input" type="tel" inputmode="numeric" maxlength="8" placeholder="Утасны дугаар (8 орон)" aria-label="Утасны дугаар" />
+            <button type="submit" class="bw-btn primary">Нэвтрэх</button>
+          </form>
+          <div class="lot-points">
+            <span>Таны оноо</span>
+            <strong id="lotPoints">—</strong>
+          </div>
+          <button id="lotSpin" type="button" class="btn-primary lot-spin">🎰 Сугалаа эргүүлэх</button>
+          <p id="lotHint" class="lot-hint"></p>
+          <div id="lotResult" aria-live="polite"></div>
+          <div class="lot-rules">
+            <h4>Дүрэм</h4>
+            <ul id="lotRules"></ul>
+            <a href="./index.html#loyalty" class="map-ext-link">Купонуудаа харах →</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===== ХӨЛ ХЭСЭГ ===== -->
+    <footer class="site-footer">
+      <div>
+        <a href="./index.html" class="brand" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+          <span class="brand-text"><strong>Билэг ус</strong><small>Скай Импекс ХХК</small></span>
+        </a>
+        <p class="muted">БНСУ-ын ус цэвэршүүлэгч, шүүлтүүр, автомат суултуурыг 14 жил нийлүүлж байна.</p>
+      </div>
+      <div>
+        <h4>ХУУДСУУД</h4>
+        <a href="./index.html#products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty">Оноо & Купон</a>
+        <a href="./lottery.html">Сугалаа</a>
+        <a href="./filter.html">Шүүлтүүрийн хяналт</a>
+        <a href="./user-portal.html">Миний профайл</a>
+      </div>
+      <div>
+        <h4>ХОЛБОО БАРИХ</h4>
+        <a href="tel:99186600">📞 99186600 · 94956618</a>
+        <a href="./index.html#contact">📍 ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</a>
+        <a href="./admin-login.html">🛡️ Админ нэвтрэх</a>
+      </div>
+      <p class="copy">© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
+    </footer>
+
+    <a href="#" class="up-fab" aria-label="Дээш буцах">↑</a>
+  </div>
+
+  <script src="./assets/js/loyalty.js"></script>
+  <script src="./assets/js/pages/lottery.js"></script>
 </body>
 </html>

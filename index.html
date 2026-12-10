@@ -1,137 +1,168 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Билэг ус — Цэвэр ус, эрүүл амьдрал</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <!-- Theme-ийг хуудас зурагдахаас өмнө хэрэглэнэ -->
+  <script src="./assets/js/common.js"></script>
 </head>
-<body>
+<body data-page="home">
   <div class="site-wrapper">
-    <!-- ХӨВӨГЧ HEADER -->
-    <header class="glass-header">
-      <div class="header-inner">
-        <a href="#hero" class="brand-link">
-          <span class="brand-icon" aria-hidden="true">💧</span>
-          <span class="brand-text">
-            <strong>Билэг ус</strong>
-            <small>Цэвэр усаа хайрлая!</small>
-          </span>
-        </a>
+    <!-- ===== ТОЛГОЙ ЦЭС (бүх хуудсанд ижил) ===== -->
+    <header class="site-header">
+      <a href="./index.html" class="brand" aria-label="Билэг ус — нүүр">
+        <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+        <span class="brand-text"><strong>Билэг ус</strong><small>Цэвэр усаа хайрлая!</small></span>
+      </a>
 
-        <nav class="nav-links" aria-label="Үндсэн цэс">
-          <a href="#hero" class="nav-a is-active">🏠 Нүүр</a>
-          <a href="#products" class="nav-a">🛒 Бүтээгдэхүүн</a>
-          <a href="#articles" class="nav-a">📄 Нийтлэл</a>
-          <a href="#about" class="nav-a">👥 Бидний тухай</a>
-          <a href="#order-section" class="nav-a nav-cta">📋 Захиалга өгөх</a>
-          <a href="#contact" class="nav-a">📍 Байршил & Холбоо</a>
-          <button type="button" id="openLoginBtn" class="nav-a nav-login">🔐 Нэвтрэх</button>
-        </nav>
+      <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+        <a href="#products" data-page="products">Бүтээгдэхүүн</a>
+        <a href="#loyalty" data-page="loyalty">Оноо & Купон</a>
+        <a href="./lottery.html" data-page="lottery">Сугалаа</a>
+        <a href="./filter.html" data-page="filter">Шүүлтүүр</a>
+        <a href="#about" data-page="about">Бидний тухай</a>
+        <a href="#contact" data-page="contact">Холбоо барих</a>
+      </nav>
 
-        <button
-          type="button"
-          id="themeToggle"
-          class="dark-pill"
-          aria-label="Dark Mode солих"
-          aria-pressed="false"
-        >
-          <span class="dark-dot" aria-hidden="true"></span>
-          <span class="dark-label">Dark</span>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" data-theme-toggle aria-label="Dark / Light горим солих" aria-pressed="false">
+          <span class="dot" aria-hidden="true">☾</span><span class="label">Dark</span>
         </button>
+        <a href="./user-portal.html" class="profile-btn" data-page="user" title="Миний профайл">👤 <span>Миний про</span></a>
+        <button type="button" id="openLoginBtn" class="btn-outline btn-sm">Нэвтрэх</button>
+        <a href="#order-section" class="btn btn-sm hide-sm">Захиалах</a>
+        <button type="button" class="nav-toggle" aria-label="Цэс нээх" aria-controls="mainNav" aria-expanded="false">☰</button>
       </div>
     </header>
 
-    <!-- HERO ХЭСЭГ -->
-    <section id="hero" class="hero-section">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="hero-tag">🌐 Солонгос технологи • Монгол зах зээл</span>
-          <h1>Цэвэр ус —<br />эрүүл амьдрал</h1>
-          <p class="hero-desc">
-            Бүх төрлийн ус цэвэршүүлэгч, шүүлтүүр болон автомат бидэ суултуурыг
-            БНСУ-аас шууд нийлүүлнэ. Хүргэлт, суурилуулалт үнэгүй.
-          </p>
-          <div class="hero-actions">
-            <a href="#products" class="btn-white">🛒 Бүтээгдэхүүн үзэх →</a>
-            <a href="#contact" class="btn-outline">📍 Байршил харах</a>
+    <!-- ===== 1. HERO ===== -->
+    <section id="hero" class="hero">
+      <div class="hero-top">
+        <h1>Цэвэр ус — <span class="accent">эрүүл</span><br />амьдралын эхлэл</h1>
+        <div class="hero-cta">
+          <div class="btn-row">
+            <a href="#products" class="btn-soft">Бүтээгдэхүүн үзэх</a>
+            <a href="#order-section" class="btn">Захиалах <span class="ico">↗</span></a>
           </div>
-        </div>
-
-        <div class="hero-visual">
-          <img
-            src="images/nvvr web.jpg"
-            alt="WaterCare ус цэвэршүүлэгч ба шүүлтүүрүүд"
-            class="hero-device-img"
-          />
+          <p class="muted">Бүх төрлийн ус цэвэршүүлэгч, шүүлтүүр болон автомат бидэ суултуурыг БНСУ-аас шууд нийлүүлнэ. Хүргэлт, суурилуулалт үнэгүй.</p>
         </div>
       </div>
 
-      <div class="stats-strip">
-        <div class="stat-item">
-          <span class="stat-emoji" aria-hidden="true">💎</span>
-          <div>
-            <strong>14+</strong>
-            <span>Жилийн туршлага</span>
+      <div class="hero-banner">
+        <div class="hero-banner-copy">
+          <span class="hero-tag">🌐 Солонгос технологи • Монгол зах зээл</span>
+          <p class="hero-desc">Гэр, оффис, байгууллагад зориулсан цэвэр усны шийдэл — сонголтоос суурилуулалт, шүүлтүүр солих хүртэл.</p>
+          <div class="hero-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
           </div>
         </div>
-        <span class="stat-line" aria-hidden="true"></span>
-        <div class="stat-item">
-          <span class="stat-emoji" aria-hidden="true">🏢</span>
-          <div>
-            <strong>500+</strong>
-            <span>Байгууллага харилцагч</span>
+        <figure class="hero-photo">
+          <img src="./assets/img/hero-products.jpg" alt="WaterCare ус цэвэршүүлэгч ба шүүлтүүрүүд" class="hero-device-img" />
+        </figure>
+        <div class="hero-float">
+          <a href="#products" class="hero-float-go" aria-label="Бүтээгдэхүүн рүү">↗</a>
+          <div><strong>500+</strong><small>Байгууллага харилцагч</small></div>
+          <div class="avatars" aria-hidden="true">
+            <img src="./assets/img/products/dwp-220.jpg" alt="" /><img src="./assets/img/products/virus-washer-air.jpg" alt="" />
+            <img src="./assets/img/products/applebidet-ab-k3814nf.jpg" alt="" /><img src="./assets/img/products/filter-set.jpg" alt="" />
           </div>
         </div>
-        <span class="stat-line" aria-hidden="true"></span>
-        <div class="stat-item">
-          <span class="stat-emoji" aria-hidden="true">🛡️</span>
-          <div>
-            <strong>4</strong>
-            <span>Бүтээгдэхүүний ангилал</span>
-          </div>
+        <div class="hero-brand"><strong>БИЛЭГ УС</strong> <span>Цэвэр ус, эрүүл амьдрал</span></div>
+      </div>
+
+      <div class="hero-meta">
+        <div class="chips">
+          <span class="chip">Үнэгүй хүргэлт</span>
+          <span class="chip chip-round" aria-hidden="true">★</span>
+          <span class="chip">Үнэгүй суурилуулалт</span>
+          <span class="chip chip-round" aria-hidden="true">👍</span>
+          <span class="chip">Солонгос технологи</span>
+          <span class="chip">100% баталгаа</span>
+          <span class="chip">Шүүлтүүр сануулга</span>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-item"><strong>14+ жилийн туршлага</strong><span>Монголын зах зээлд 2012 оноос хойш тасралтгүй.</span></div>
+          <div class="stat-item"><strong>Урт хугацааны гэрээгүй</strong><span>Шүүлтүүрээ хүссэн үедээ захиалж солиулна.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- БҮТЭЭГДЭХҮҮНИЙ ХЭСЭГ (3D ЭРГЭДЭГ КАРТУУД) -->
-    <main id="products" class="products-wrap">
-      <div class="products-head">
+    <!-- ===== 2. ЯАГААД БИД ===== -->
+    <section class="section why reveal">
+      <div class="section-head">
+        <h2>Олон зуун гэр бүл, байгууллага<br />цэвэр усаа бидэнд даатгасан</h2>
+        <p>Бид зөвхөн төхөөрөмж зардаггүй — суурилуулалт, шүүлтүүр солих хуваарь, сануулга, засвар үйлчилгээг нэг дор хариуцдаг.</p>
+      </div>
+      <div class="why-grid">
         <div>
-          <span class="badge-pill">3D БҮТЭЭГДЭХҮҮНИЙ ЦОМОГ</span>
-          <h2>Манай бүтээгдэхүүнүүд</h2>
-          <p>Карт дээр хулганаа аваачих эсвэл дарж ар талын дэлгэрэнгүй тайлбарыг харна уу</p>
+          <div class="underline-head"><span class="ink">Яагаад <span>Билэг ус</span> гэж?</span><span>↘</span></div>
+          <div class="why-cards">
+            <article class="why-card big">
+              <h3>Хүргэлт, суурилуулалт 0₮</h3>
+              <p>Улаанбаатар хот дотор хүргэлт, мэргэжлийн инженерийн суурилуулалт бүрэн үнэгүй.</p>
+              <span class="why-ico" aria-hidden="true">₮</span>
+            </article>
+            <article class="why-card mid">
+              <h3>Солонгос баталгаат технологи</h3>
+              <p>WaterCare, APPLEBIDET зэрэг брэндүүдийг албан ёсоор шууд нийлүүлнэ.</p>
+              <span class="why-ico" aria-hidden="true">✓</span>
+            </article>
+            <article class="why-card dark">
+              <h3>Шүүлтүүрийн автомат сануулга</h3>
+              <p>1, 3, 6 сарын шүүлтүүрийн солих хугацааг хянаж, хугацаа дөхөхөд сануулна.</p>
+              <span class="why-ico" aria-hidden="true">⏱</span>
+            </article>
+          </div>
         </div>
+        <div>
+          <div class="underline-head"><span class="ink">Бодит үр дүн</span><span>↘</span></div>
+          <ul class="results">
+            <li><b>14+</b><span>Жилийн туршлага</span></li>
+            <li><b>500+</b><span>Байгууллага харилцагч</span></li>
+            <li><b>4</b><span>Бүтээгдэхүүний ангилал</span></li>
+            <li><b>24ц</b><span>Дотор холбогдоно</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <div class="category-tabs" role="group" aria-label="Ангилал шүүх">
-          <button type="button" class="cat-tab is-active" data-category="all">Бүгд</button>
-          <button type="button" class="cat-tab" data-category="purifier">Ус цэвэршүүлэгч</button>
-          <button type="button" class="cat-tab" data-category="filter">Шүүлтүүр</button>
-          <button type="button" class="cat-tab" data-category="bidet">Автомат суултуур</button>
-          <button type="button" class="cat-tab" data-category="air">Агаар цэвэршүүлэгч</button>
-        </div>
+    <!-- ===== 3. БҮТЭЭГДЭХҮҮН (3D эргэдэг карт) ===== -->
+    <main id="products" class="products-wrap section">
+      <span class="badge-pill">Манай бүтээгдэхүүн</span>
+      <div class="products-head">
+        <h2>Солонгос <span class="accent">ус цэвэршүүлэгч</span> болон шүүлтүүрээр гэр бүлийнхээ эрүүл мэндийг хамгаалаарай.</h2>
+        <p class="muted">Картан дээр дарж эргүүлэн тайлбарыг харна. ♡ дарж таалагдсанаа тэмдэглэнэ.</p>
+      </div>
+      <div class="category-tabs" role="group" aria-label="Ангилал шүүх">
+        <button type="button" class="cat-tab is-active" data-category="all">Бүгд</button>
+        <button type="button" class="cat-tab" data-category="purifier">Ус цэвэршүүлэгч</button>
+        <button type="button" class="cat-tab" data-category="filter">Шүүлтүүр</button>
+        <button type="button" class="cat-tab" data-category="bidet">Автомат суултуур</button>
+        <button type="button" class="cat-tab" data-category="air">Агаар цэвэршүүлэгч</button>
       </div>
 
       <div class="product-cards-grid">
-        <article
-          class="prod-card flip-card"
-          data-category="air"
-          data-order-type="Агаар цэвэршүүлэгч"
-          data-title="Вирус вашер агаар цэвэрлүүлэгч"
-          data-price="1,450,000₮"
-        >
+        <article class="prod-card flip-card" data-category="air" data-order-type="Агаар цэвэршүүлэгч" data-title="Вирус вашер агаар цэвэрлүүлэгч" data-price="1,450,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/вирус вашер агаар цэвэрлүүлэх.jpg" alt="Вирус вашер агаар цэвэрлүүлэгч" />
+                <img src="./assets/img/products/virus-washer-air.jpg" alt="Вирус вашер агаар цэвэрлүүлэгч" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">АГААР ЦЭВЭРШҮҮЛЭГЧ</span>
                 <h3>Вирус вашер агаар цэвэрлүүлэгч</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,450,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -148,25 +179,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="purifier"
-          data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
-          data-title="WaterCare DWP-817T"
-          data-price="1,590,000₮"
-        >
+        <article class="prod-card flip-card" data-category="purifier" data-order-type="Ус цэвэршүүлэгч төхөөрөмж" data-title="WaterCare DWP-817T" data-price="1,590,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/WaterCare DWP-817T.png" alt="WaterCare DWP-817T ус цэвэршүүлэгч" />
+                <img src="./assets/img/products/watercare-dwp-817t.jpg" alt="WaterCare DWP-817T" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
                 <h3>WaterCare DWP-817T</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,590,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -183,25 +209,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="purifier"
-          data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
-          data-title="Хамгийн ИХ багтаамжтай ус цэвэршүүлэгч"
-          data-price="1,680,000₮"
-        >
+        <article class="prod-card flip-card" data-category="purifier" data-order-type="Ус цэвэршүүлэгч төхөөрөмж" data-title="Хамгийн ИХ багтаамжтай ус цэвэршүүлэгч" data-price="1,680,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/Хамгийн ИХ багтаамжтай.png" alt="Хамгийн ИХ багтаамжтай ус цэвэршүүлэгч" />
+                <img src="./assets/img/products/big-capacity-purifier.jpg" alt="Хамгийн ИХ багтаамжтай ус цэвэршүүлэгч" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
                 <h3>Хамгийн ИХ багтаамжтай</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,680,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -218,25 +239,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="filter"
-          data-order-type="Шүүлтүүр солих / суурилуулах"
-          data-title="Цорогт ус цэвэршүүлэгч"
-          data-price="360,000₮"
-        >
+        <article class="prod-card flip-card" data-category="filter" data-order-type="Шүүлтүүр солих / суурилуулах" data-title="Цорогт ус цэвэршүүлэгч" data-price="360,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/Цорогт ус цэвэршүүлэгч.jpg" alt="Цорогт ус цэвэршүүлэгч" />
+                <img src="./assets/img/products/faucet-purifier.jpg" alt="Цорогт ус цэвэршүүлэгч" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">ШҮҮЛТҮҮР</span>
                 <h3>Цорогт ус цэвэршүүлэгч</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">360,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -253,25 +269,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="purifier"
-          data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
-          data-title="DWP-220"
-          data-price="1,210,000₮"
-        >
+        <article class="prod-card flip-card" data-category="purifier" data-order-type="Ус цэвэршүүлэгч төхөөрөмж" data-title="DWP-220" data-price="1,210,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/DWP-220.jpg" alt="DWP-220 ус цэвэршүүлэгч" />
+                <img src="./assets/img/products/dwp-220.jpg" alt="DWP-220" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
                 <h3>DWP-220</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,210,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -288,25 +299,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="bidet"
-          data-order-type="Бүрэн автомат бидэ суултуур"
-          data-title="APPLEBIDET AB-K3814NF"
-          data-price="890,000₮"
-        >
+        <article class="prod-card flip-card" data-category="bidet" data-order-type="Бүрэн автомат бидэ суултуур" data-title="APPLEBIDET AB-K3814NF" data-price="890,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/APPLEBIDET AB-K3814NF бүрэн автомат суултуур.png" alt="APPLEBIDET AB-K3814NF" />
+                <img src="./assets/img/products/applebidet-ab-k3814nf.jpg" alt="APPLEBIDET AB-K3814NF" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
                 <h3>APPLEBIDET AB-K3814NF</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">890,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -323,25 +329,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="bidet"
-          data-order-type="Бүрэн автомат бидэ суултуур"
-          data-title="APPLEBIDET AB-K9833"
-          data-price="1,120,000₮"
-        >
+        <article class="prod-card flip-card" data-category="bidet" data-order-type="Бүрэн автомат бидэ суултуур" data-title="APPLEBIDET AB-K9833" data-price="1,120,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/APPLEBIDET AB-K9823R.png" alt="APPLEBIDET AB-K9833" />
+                <img src="./assets/img/products/applebidet-ab-k9833.jpg" alt="APPLEBIDET AB-K9833" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">БҮРЭН АВТОМАТ БИДЭ СУУЛТУУР</span>
                 <h3>APPLEBIDET AB-K9833</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,120,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -358,25 +359,20 @@
           </div>
         </article>
 
-        <article
-          class="prod-card flip-card"
-          data-category="purifier"
-          data-order-type="Ус цэвэршүүлэгч төхөөрөмж"
-          data-title="WaterCare DWP-817S"
-          data-price="1,680,000₮"
-        >
+        <article class="prod-card flip-card" data-category="purifier" data-order-type="Ус цэвэршүүлэгч төхөөрөмж" data-title="WaterCare DWP-817S" data-price="1,680,000₮">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="prod-img-box">
                 <button type="button" class="fav-btn" aria-label="Хадгалах">♡</button>
-                <img src="images/WaterCare DWP-817S.png" alt="WaterCare DWP-817S" />
+                <img src="./assets/img/products/watercare-dwp-817s.jpg" alt="WaterCare DWP-817S" loading="lazy" />
+                <span class="flip-hint">Эргүүлэх ↻</span>
               </div>
               <div class="prod-content">
                 <span class="prod-cat">УС ЦЭВЭРШҮҮЛЭГЧ ТӨХӨӨРӨМЖ</span>
                 <h3>WaterCare DWP-817S</h3>
                 <div class="prod-price-row">
                   <strong class="prod-price">1,680,000₮</strong>
-                  <span class="flip-hint">Эргүүлэх ↻</span>
+                  <span class="prod-go" aria-hidden="true">↗</span>
                 </div>
               </div>
             </div>
@@ -395,34 +391,34 @@
       </div>
     </main>
 
-    <!-- НИЙТЛЭЛ БА БИДНИЙ ТУХАЙ -->
-    <section id="articles" class="sub-section">
+    <!-- ===== 4. НИЙТЛЭЛ БА БИДНИЙ ТУХАЙ ===== -->
+    <section id="articles" class="sub-section section reveal">
       <div class="sub-grid">
         <div class="info-box">
-          <span class="badge-pill">НИЙТЛЭЛ</span>
+          <span class="badge-pill">Нийтлэл</span>
           <h3>Ус цэвэршүүлэлтийн зөвлөгөө</h3>
           <ul class="article-list">
-            <li><strong>2026.01.24</strong> — Угаалгын машины механик гэмтэл гарахаас сэргийлнэ</li>
-            <li><strong>2026.02.18</strong> — WINIX Ts-100; Ts-100s загварын онцлог</li>
-            <li><strong>2026.05.10</strong> — Зэвтэй ус эрүүл мэндэд сөргөөр нөлөөлөх эрсдэл</li>
+            <li><strong>2026.01.24</strong><span>Угаалгын машины механик гэмтэл гарахаас сэргийлнэ</span></li>
+            <li><strong>2026.02.18</strong><span>WINIX Ts-100; Ts-100s загварын онцлог</span></li>
+            <li><strong>2026.05.10</strong><span>Зэвтэй ус эрүүл мэндэд сөргөөр нөлөөлөх эрсдэл</span></li>
           </ul>
         </div>
 
-        <div id="about" class="info-box">
-          <span class="badge-pill">БИДНИЙ ТУХАЙ</span>
-          <h3>Билэг ус • Скай Импекс ХХК</h3>
-          <p>
-            БНСУ-аас бүх төрлийн ус цэвэршүүлэх төхөөрөмж, шүүлтүүр, автомат суултуурыг
-            Монголын зах зээлд 14 гаруй жилийн туршлагатайгаар нийлүүлж байна. Хүргэлт, суурилуулалт үнэгүй.
-          </p>
+        <div id="about" class="info-box about-box">
+          <img src="./assets/img/about-install.jpg" alt="Инженер ус цэвэршүүлэгч суурилуулж байна" loading="lazy" />
+          <div>
+            <span class="badge-pill">Бидний тухай</span>
+            <h3>Билэг ус • Скай Импекс ХХК</h3>
+            <p>БНСУ-аас бүх төрлийн ус цэвэршүүлэх төхөөрөмж, шүүлтүүр, автомат суултуурыг Монголын зах зээлд 14 гаруй жилийн туршлагатайгаар нийлүүлж байна. Хүргэлт, суурилуулалт үнэгүй.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ЗАХИАЛГА ӨГӨХ -->
-    <section id="order-section" class="sub-section">
+    <!-- ===== 5. ЗАХИАЛГА ӨГӨХ ===== -->
+    <section id="order-section" class="sub-section section">
       <div class="center-head">
-        <span class="badge-pill">ШУУРХАЙ ЗАХИАЛГА</span>
+        <span class="badge-pill">Шуурхай захиалга</span>
         <h2>Захиалга өгөх</h2>
         <p>Мэдээллээ бөглөн илгээгээрэй. Бид ажлын 24 цагийн дотор холбоо барина.</p>
       </div>
@@ -463,41 +459,33 @@
       </div>
     </section>
 
-    <!-- НЭВТРЭХ БА БҮРТГҮҮЛЭХ ХЭСЭГ -->
-    <section id="login-section" class="sub-section">
+    <!-- ===== 6. НЭВТРЭХ / БҮРТГҮҮЛЭХ ===== -->
+    <section id="login-section" class="sub-section section">
       <div class="login-box">
         <div class="login-box-head">
-          <span class="badge-pill">ХЭРЭГЛЭГЧИЙН БУЛАН</span>
+          <span class="badge-pill">Хэрэглэгчийн булан</span>
           <h2 id="authTitle">Нэвтрэх</h2>
           <p id="authSubtitle">Бүртгэлтэй и-мэйл болон нууц үгээ оруулж шүүлтүүрийн хяналтын цонх руу орно уу.</p>
         </div>
 
         <div class="auth-switch" role="tablist" aria-label="Нэвтрэх эсвэл бүртгүүлэх">
-          <button type="button" id="tabLogin" class="auth-tab is-active" role="tab" aria-selected="true">
-            🔐 Нэвтрэх
-          </button>
-          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">
-            ✨ Бүртгүүлэх
-          </button>
+          <button type="button" id="tabLogin" class="auth-tab is-active" role="tab" aria-selected="true">🔐 Нэвтрэх</button>
+          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">✨ Бүртгүүлэх</button>
         </div>
 
-        <!-- НЭВТРЭХ ФОРМ -->
         <form id="loginForm" novalidate>
           <div class="form-field">
             <label for="loginEmail">И-МЭЙЛ *</label>
             <input type="email" id="loginEmail" placeholder="name@example.com" />
           </div>
-
           <div class="form-field">
             <label for="loginPassword">НУУЦ ҮГ *</label>
             <input type="password" id="loginPassword" placeholder="Дор хаяж 8 тэмдэгт, үсэг ба тоо" />
           </div>
-
           <button type="submit" class="btn-primary">Нэвтрэх ➔</button>
           <p id="loginFeedback" class="form-note" aria-live="polite"></p>
         </form>
 
-        <!-- БҮРТГҮҮЛЭХ ФОРМ -->
         <form id="registerForm" class="is-hidden" novalidate>
           <div class="two-col">
             <div class="form-field">
@@ -509,12 +497,10 @@
               <input type="tel" id="regPhone" placeholder="99XXXXXX" />
             </div>
           </div>
-
           <div class="form-field">
             <label for="regEmail">И-МЭЙЛ *</label>
             <input type="email" id="regEmail" placeholder="name@example.com" />
           </div>
-
           <div class="two-col">
             <div class="form-field">
               <label for="regPassword">НУУЦ ҮГ *</label>
@@ -525,22 +511,19 @@
               <input type="password" id="regPasswordConfirm" placeholder="Нууц үгээ дахин оруулна уу" />
             </div>
           </div>
-
           <button type="submit" class="btn-primary">Бүртгүүлэх & Шүүлтүүр үзэх ➔</button>
           <p id="registerFeedback" class="form-note" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
-    <!-- БАЙРШИЛ БА ХОЛБОО БАРИХ -->
-    <section id="contact" class="contact-band">
+    <!-- ===== 7. БАЙРШИЛ БА ХОЛБОО БАРИХ ===== -->
+    <section id="contact" class="contact-band section">
       <div class="contact-grid">
         <div>
-          <span class="contact-pill">БАЙРШИЛ & ХОЛБОО БАРИХ</span>
+          <span class="badge-pill">Байршил & холбоо барих</span>
           <h2>Бидэнтэй холбогдоорой</h2>
-          <p class="contact-text">
-            Бүтээгдэхүүн, үнэ болон суурилуулалтын талаар асуух зүйл байвал бидэнтэй холбогдоорой.
-          </p>
+          <p class="contact-text">Бүтээгдэхүүн, үнэ болон суурилуулалтын талаар асуух зүйл байвал бидэнтэй холбогдоорой.</p>
           <p class="contact-info">📞 Утас: 99186600 · 94956618</p>
           <p class="contact-info">📍 Хаяг: ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</p>
 
@@ -550,32 +533,16 @@
                 <strong>🗺️ Оффис ба Showroom байршил</strong>
                 <small>Цэнгэлдэх хотхон, 207-р байр</small>
               </div>
-              <button type="button" id="detectLocationBtn" class="btn-loc">
-                📍 Миний байршлыг заах
-              </button>
+              <button type="button" id="detectLocationBtn" class="btn-loc">📍 Миний байршлыг заах</button>
             </div>
-
             <div class="map-frame-wrap">
-              <iframe
-                id="storeMap"
-                title="Билэг ус байршил - Цэнгэлдэх хотхон"
+              <iframe id="storeMap" title="Билэг ус байршил - Цэнгэлдэх хотхон"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=106.9045%2C47.8990%2C106.9215%2C47.9080&amp;layer=mapnik&amp;marker=47.9035%2C106.9130"
-                loading="lazy"
-              ></iframe>
+                loading="lazy"></iframe>
             </div>
-
             <div class="loc-footer">
-              <p id="userLocationInfo" class="loc-status">
-                Таны байршил: Тодорхойлоогүй байна (товч дарж зайг хэмжинэ үү)
-              </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=47.9035,106.9130"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="map-ext-link"
-              >
-                Google Maps-ээр нээх ↗
-              </a>
+              <p id="userLocationInfo" class="loc-status">Таны байршил: Тодорхойлоогүй байна (товч дарж зайг хэмжинэ үү)</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=47.9035,106.9130" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google Maps-ээр нээх ↗</a>
             </div>
           </div>
         </div>
@@ -599,7 +566,7 @@
             </div>
             <div class="form-field">
               <label for="contactMessage">МЕССЕЖ *</label>
-              <textarea id="contactMessage" rows="3" placeholder="Таны асуулт эсвэл санал..."></textarea>
+              <textarea id="contactMessage" rows="4" placeholder="Таны асуулт эсвэл санал..."></textarea>
             </div>
             <button type="submit" class="btn-primary">Илгээх ➔</button>
             <p id="contactFeedback" class="form-note" aria-live="polite"></p>
@@ -608,50 +575,69 @@
       </div>
     </section>
 
-    <footer class="foot-bar">
-      <p>© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
+    <!-- ===== ХӨЛ ХЭСЭГ ===== -->
+    <footer class="site-footer">
+      <div>
+        <a href="./index.html" class="brand" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+          <span class="brand-text"><strong>Билэг ус</strong><small>Скай Импекс ХХК</small></span>
+        </a>
+        <p class="muted">БНСУ-ын ус цэвэршүүлэгч, шүүлтүүр, автомат суултуурыг 14 жил нийлүүлж байна.</p>
+      </div>
+      <div>
+        <h4>ХУУДСУУД</h4>
+        <a href="./index.html#products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty">Оноо & Купон</a>
+        <a href="./lottery.html">Сугалаа</a>
+        <a href="./filter.html">Шүүлтүүрийн хяналт</a>
+        <a href="./user-portal.html">Миний профайл</a>
+      </div>
+      <div>
+        <h4>ХОЛБОО БАРИХ</h4>
+        <a href="tel:99186600">📞 99186600 · 94956618</a>
+        <a href="./index.html#contact">📍 ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</a>
+        <a href="./admin-login.html">🛡️ Админ нэвтрэх</a>
+      </div>
+      <p class="copy">© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
     </footer>
 
-    <!-- НЭВТРЭХ ЦЭС (LOGIN MODAL) -->
+    <!-- ===== НЭВТРЭХ ЦОНХ (modal) ===== -->
     <div id="loginModal" class="login-modal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
       <div class="login-backdrop" id="loginBackdrop"></div>
       <div class="login-card">
         <div class="login-head">
           <div>
-            <span class="badge-pill">ХЭРЭГЛЭГЧИЙН НЭВТРЭЛТ</span>
+            <span class="badge-pill">Хэрэглэгчийн нэвтрэлт</span>
             <h3 id="loginTitle">Нэвтрэх</h3>
           </div>
           <button type="button" id="closeLoginBtn" class="login-close" aria-label="Хаах">✕</button>
         </div>
-
         <form id="modalLoginForm" novalidate>
           <div class="form-field">
             <label for="modalLoginEmail">И-МЭЙЛ *</label>
             <input type="email" id="modalLoginEmail" placeholder="name@example.com" />
           </div>
-
           <div class="form-field">
             <label for="modalLoginPassword">НУУЦ ҮГ *</label>
             <input type="password" id="modalLoginPassword" placeholder="Дор хаяж 8 тэмдэгт (үсэг + тоо)" />
           </div>
-
           <button type="submit" class="btn-primary">Нэвтрэх ➔</button>
           <p id="modalLoginFeedback" class="form-note" aria-live="polite"></p>
         </form>
+        <p class="login-alt">Админ уу? <a href="./admin-login.html" class="link-arrow">Админ нэвтрэх ↗</a></p>
       </div>
     </div>
 
-    <!-- БАРУУН ДООД ↑ ТОВЧ -->
     <a href="#hero" class="up-fab" aria-label="Дээш буцах">↑</a>
   </div>
 
-  <script src="./bilig-nav-inject.js" defer></script>
-  <script src="./bilig-live-patch.js" defer></script>
-</body>
-
-  <script src="js/lab9-experiments.js"></script>
-  <script src="js/algorithms.js"></script>
-  <script src="js/validators.js"></script>
-  <script src="script.js"></script>
+  <!-- Лабын скриптүүд (Лаб 9: хувьсагч, алгоритм, валидаци) -->
+  <script src="./assets/js/labs/lab9-experiments.js"></script>
+  <script src="./assets/js/labs/algorithms.js"></script>
+  <script src="./assets/js/labs/validators.js"></script>
+  <!-- Сайтын үндсэн скриптүүд -->
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/shop-extras.js" defer></script>
+  <script src="./assets/js/loyalty.js" defer></script>
 </body>
 </html>

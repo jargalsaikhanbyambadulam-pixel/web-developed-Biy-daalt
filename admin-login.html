@@ -1,61 +1,94 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Билиг Ус — Админ нэвтрэх</title>
-  <link rel="stylesheet" href="./bilig-theme.css" />
+  <title>Билэг ус — Админ нэвтрэх</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+  <!-- Theme-ийг хуудас зурагдахаас өмнө хэрэглэнэ -->
+  <script src="./assets/js/common.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <strong>Билиг Ус — Админ нэвтрэх</strong>
-    <nav class="nav-links">
-      <a href="./index.html">Нүүр</a>
-      <a href="./user-portal.html">Хэрэглэгч</a>
-      <a class="active" href="./admin-login.html">Админ нэвтрэх</a>
-    </nav>
-  </header>
+<body data-page="admin">
+  <div class="site-wrapper">
+    <!-- ===== ТОЛГОЙ ЦЭС (бүх хуудсанд ижил) ===== -->
+    <header class="site-header">
+      <a href="./index.html" class="brand" aria-label="Билэг ус — нүүр">
+        <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+        <span class="brand-text"><strong>Билэг ус</strong><small>Админ нэвтрэх</small></span>
+      </a>
 
-  <main class="container" style="max-width:480px;">
-    <section class="glass-card">
-      <h2 style="margin-top:0;">Админ эрхээр нэвтрэх</h2>
-      <p style="color:var(--muted);">Нэвтрэх нэр: <strong>admin</strong> · Нууц үг: <strong>bilig2026</strong></p>
-      <form id="loginForm" style="display:grid; gap:12px;">
-        <input id="username" type="text" placeholder="Нэвтрэх нэр" value="admin" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="password" type="password" placeholder="Нууц үг" value="bilig2026" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <button id="loginBtn" type="submit" class="btn">Нэвтрэх</button>
-      </form>
-      <div id="loginMsg" style="margin-top:12px; font-weight:600; color:var(--warn);"></div>
-    </section>
-  </main>
+      <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+        <a href="./index.html#products" data-page="products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty" data-page="loyalty">Оноо & Купон</a>
+        <a href="./lottery.html" data-page="lottery">Сугалаа</a>
+        <a href="./filter.html" data-page="filter">Шүүлтүүр</a>
+        <a href="./index.html#about" data-page="about">Бидний тухай</a>
+        <a href="./index.html#contact" data-page="contact">Холбоо барих</a>
+      </nav>
 
-  <script>
-    const msgEl = document.getElementById('loginMsg');
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      msgEl.textContent = '';
-      try {
-        const res = await fetch('./php-lab14/api/auth.php', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'login',
-            username: document.getElementById('username').value.trim(),
-            password: document.getElementById('password').value,
-          }),
-        });
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (res.ok && data.ok && data.authenticated) {
-          window.location.href = './admin-portal.html';
-        } else {
-          msgEl.textContent = data.error || `Нэвтэрч чадсангүй (HTTP ${res.status}).`;
-        }
-      } catch (err) {
-        msgEl.textContent = 'Холболтын алдаа: ' + err.message;
-      }
-    });
-  </script>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" data-theme-toggle aria-label="Dark / Light горим солих" aria-pressed="false">
+          <span class="dot" aria-hidden="true">☾</span><span class="label">Dark</span>
+        </button>
+        <a href="./user-portal.html" class="profile-btn" data-page="user" title="Миний профайл">👤 <span>Миний про</span></a>
+        <a href="./index.html#login-section" class="btn-outline btn-sm">Нэвтрэх</a>
+        <a href="./index.html#order-section" class="btn btn-sm hide-sm">Захиалах</a>
+        <button type="button" class="nav-toggle" aria-label="Цэс нээх" aria-controls="mainNav" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <main class="portal login-wrap">
+      <section class="panel login-panel">
+        <div class="login-art" aria-hidden="true">
+          <span class="badge-pill">Зөвхөн админ</span>
+          <h2>Билэг ус<br />хяналтын самбар</h2>
+          <p>Шүүлтүүр солилтын календарь, хэрэглэгч, захиалга, хүсэлтүүдийг удирдана.</p>
+        </div>
+        <div>
+          <h2>Админ эрхээр нэвтрэх</h2>
+          <p class="muted">Нэвтрэх нэр: <strong>admin</strong> · Нууц үг: <strong>bilig2026</strong></p>
+          <form id="loginForm" class="stack">
+            <div class="form-field"><label for="username">НЭВТРЭХ НЭР</label><input id="username" type="text" value="admin" required /></div>
+            <div class="form-field"><label for="password">НУУЦ ҮГ</label><input id="password" type="password" value="bilig2026" required /></div>
+            <button id="loginBtn" type="submit" class="btn">Нэвтрэх <span class="ico">↗</span></button>
+          </form>
+          <p id="loginMsg" class="form-note"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== ХӨЛ ХЭСЭГ ===== -->
+    <footer class="site-footer">
+      <div>
+        <a href="./index.html" class="brand" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+          <span class="brand-text"><strong>Билэг ус</strong><small>Скай Импекс ХХК</small></span>
+        </a>
+        <p class="muted">БНСУ-ын ус цэвэршүүлэгч, шүүлтүүр, автомат суултуурыг 14 жил нийлүүлж байна.</p>
+      </div>
+      <div>
+        <h4>ХУУДСУУД</h4>
+        <a href="./index.html#products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty">Оноо & Купон</a>
+        <a href="./lottery.html">Сугалаа</a>
+        <a href="./filter.html">Шүүлтүүрийн хяналт</a>
+        <a href="./user-portal.html">Миний профайл</a>
+      </div>
+      <div>
+        <h4>ХОЛБОО БАРИХ</h4>
+        <a href="tel:99186600">📞 99186600 · 94956618</a>
+        <a href="./index.html#contact">📍 ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</a>
+        <a href="./admin-login.html">🛡️ Админ нэвтрэх</a>
+      </div>
+      <p class="copy">© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
+    </footer>
+
+  </div>
+
+  <script src="./assets/js/pages/admin-login.js"></script>
 </body>
 </html>

@@ -1,0 +1,337 @@
+/* =====================================================================
+   Билэг ус — theme.css
+   Бүх хуудсанд нийтлэг: өнгөний хувьсагч (Light / Dark), суурь,
+   толгой цэс, товч, карт, форм, хөл хэсэг, toast.
+   Загвар: ягаан-ногоон долгионт дэвсгэр + цагаан «sheet» контейнер.
+   ===================================================================== */
+
+/* ---------- 1. Өнгөний хувьсагч ---------- */
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --bg: #efe9f4;
+  --sheet: #faf8fc;
+  --surface: #ffffff;
+  --surface-2: #f3eef8;
+  --ink: #1d1530;
+  --muted: #6b6280;
+  --line: rgba(110, 60, 160, 0.16);
+
+  --purple: #7b3fa8;
+  --purple-d: #4d1f6e;
+  --purple-l: #b07fd0;
+  --lilac: #efe4f7;
+  --green: #4f8a55;
+  --green-l: #a8d5a2;
+  --mint: #e6f3e4;
+
+  --ok: #2f8f4e;
+  --ok-bg: #e4f5e8;
+  --warn: #c2410c;
+  --warn-bg: #fff1e6;
+  --bad: #c62f4a;
+  --bad-bg: #fde8ec;
+
+  --grad: linear-gradient(135deg, #a46ccb 0%, #7b3fa8 55%, #5a2482 100%);
+  --grad-wave: linear-gradient(120deg, #c493e0 0%, #8a4bb7 42%, #6c8f63 100%);
+  --grad-soft: linear-gradient(135deg, #f6eefb 0%, #eef6ec 100%);
+
+  --page-bg: url("../img/bg-wave-wide.jpg") center / cover fixed no-repeat;
+  --page-overlay: linear-gradient(180deg, rgba(239, 233, 244, 0.35), rgba(239, 233, 244, 0.15));
+
+  --r-lg: 28px;
+  --r: 20px;
+  --r-sm: 14px;
+  --shadow: 0 18px 40px rgba(77, 31, 110, 0.12);
+  --shadow-lg: 0 28px 60px rgba(77, 31, 110, 0.2);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0b0910;
+  --sheet: #131019;
+  --surface: #1b1624;
+  --surface-2: #231c2f;
+  --ink: #f1ebf8;
+  --muted: #a99dba;
+  --line: rgba(200, 160, 240, 0.14);
+
+  --purple: #c08ae6;
+  --purple-d: #e3c8f5;
+  --purple-l: #8f55b9;
+  --lilac: #2a2038;
+  --green: #8fcf88;
+  --green-l: #4f8a55;
+  --mint: #1b2a1d;
+
+  --ok: #6fd08d;
+  --ok-bg: rgba(47, 143, 78, 0.16);
+  --warn: #fdba74;
+  --warn-bg: rgba(194, 65, 12, 0.16);
+  --bad: #fb7185;
+  --bad-bg: rgba(198, 47, 74, 0.18);
+
+  --grad: linear-gradient(135deg, #9a5cc6 0%, #6d2f99 55%, #3f1760 100%);
+  --grad-soft: linear-gradient(135deg, #211a2c 0%, #1a2419 100%);
+
+  /* Dark Mode — гүн хар / саарал уусалт + бүдэг долгион */
+  --page-overlay: linear-gradient(160deg, rgba(8, 6, 12, 0.92) 0%, rgba(18, 13, 26, 0.86) 45%, rgba(14, 22, 16, 0.88) 100%);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 2. Суурь ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--page-overlay), var(--page-bg), var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.3s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4 { margin: 0 0 0.5em; line-height: 1.15; letter-spacing: -0.01em; }
+p { margin: 0 0 0.8em; }
+[hidden], .is-hidden { display: none !important; }
+section[id], main[id] { scroll-margin-top: 110px; }
+
+/* Хуудас ачаалах үеийн зөөлөн шилжилт (0.35с) */
+.site-wrapper { animation: pageIn 0.35s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+body.is-leaving .site-wrapper { opacity: 0; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease; }
+
+/* ---------- 3. Цагаан «sheet» контейнер ---------- */
+.site-wrapper {
+  width: min(1320px, calc(100% - 48px));
+  margin: 28px auto;
+  background: var(--sheet);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 0 clamp(18px, 3vw, 44px) 8px;
+  overflow: clip;
+  transition: background 0.35s ease;
+}
+
+.muted { color: var(--muted); }
+.accent { color: var(--purple); }
+.center { text-align: center; }
+
+/* ---------- 4. Толгой цэс (бүх хуудсанд ижил) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  margin: 0 calc(-1 * clamp(18px, 3vw, 44px));
+  padding: 16px clamp(18px, 3vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.site-header.is-scrolled { border-color: var(--line); box-shadow: 0 8px 24px rgba(77, 31, 110, 0.08); }
+
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--grad); color: #fff; font-size: 1.15rem; box-shadow: 0 8px 18px rgba(123, 63, 168, 0.35);
+  transform: skewX(-10deg);
+}
+.brand-mark span { transform: skewX(10deg); }
+.brand-text strong { display: block; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.brand-text small { display: block; font-size: 0.72rem; color: var(--muted); }
+
+.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.main-nav a {
+  padding: 8px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.main-nav a:hover { color: var(--purple); background: var(--lilac); }
+.main-nav a.is-active { color: var(--purple); font-weight: 700; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav-toggle { display: none; }
+
+/* Dark / Light товч */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 6px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 0.8rem var(--font); cursor: pointer; transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--purple); }
+.theme-toggle .dot {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem;
+  background: var(--grad); color: #fff;
+}
+
+/* ---------- 5. Товчнууд ---------- */
+.btn, .btn-primary, .btn-outline, .btn-soft, .btn-white {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 0.92rem var(--font); cursor: pointer; white-space: nowrap;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover, .btn-primary:hover, .btn-outline:hover, .btn-soft:hover, .btn-white:hover { transform: translateY(-2px); }
+.btn:disabled, .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn, .btn-primary { background: var(--purple-d); color: #fff; box-shadow: 0 10px 22px rgba(77, 31, 110, 0.28); }
+[data-theme="dark"] .btn, [data-theme="dark"] .btn-primary { background: #7b3fa8; }
+.btn-soft { background: var(--purple-l); color: #fff; }
+[data-theme="dark"] .btn-soft { background: #3a2a4e; }
+.btn-outline { background: transparent; color: var(--purple); border-color: var(--purple); }
+.btn-outline:hover { background: var(--purple); color: #fff; }
+.btn-white { background: #fff; color: var(--purple-d); }
+[data-theme="dark"] .btn-white { color: #4d1f6e; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: none; }
+.btn-secondary:hover { border-color: var(--purple); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 0.84rem; }
+.btn .ico, .btn-primary .ico {
+  width: 30px; height: 30px; margin-right: -14px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: var(--purple-d); font-size: 0.85rem;
+}
+
+.link-arrow { color: var(--purple); font-weight: 600; font-size: 0.9rem; display: inline-flex; gap: 6px; align-items: center; }
+.link-arrow:hover { text-decoration: underline; }
+
+/* ---------- 6. Пилл, шошго ---------- */
+.badge-pill, .pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  background: var(--purple-d); color: #fff; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em;
+}
+[data-theme="dark"] .badge-pill { background: #6d2f99; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--purple-l); color: var(--purple); font-size: 0.8rem; font-weight: 500; background: transparent;
+}
+.chip-round { width: 34px; padding: 0; justify-content: center; }
+
+/* ---------- 7. Карт, гарчиг ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 24px; box-shadow: var(--shadow);
+}
+.section { padding: 56px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.section-head h2, .center-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; margin: 12px 0 6px; }
+.section-head p { color: var(--muted); max-width: 520px; margin: 0; }
+.center-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.center-head p { color: var(--muted); }
+.underline-head {
+  display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 18px;
+  border-bottom: 2px solid var(--purple); font-weight: 600;
+}
+.underline-head span { color: var(--purple); }
+
+/* ---------- 8. Форм ---------- */
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-field label, .field-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+input, select, textarea {
+  width: 100%; font: 0.95rem var(--font); color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 11px 14px; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(123, 63, 168, 0.14); }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--purple); }
+select option { background: var(--surface); color: var(--ink); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-note { min-height: 1.3em; margin: 10px 0 0; font-size: 0.88rem; font-weight: 500; }
+.form-note.err { color: var(--bad) !important; }
+.form-note.ok { color: var(--ok) !important; }
+
+/* ---------- 9. Хөл хэсэг ---------- */
+.site-footer {
+  margin: 40px calc(-1 * clamp(18px, 3vw, 44px)) -8px; padding: 34px clamp(18px, 3vw, 44px) 24px;
+  border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; font-size: 0.88rem;
+}
+.site-footer h4 { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+.site-footer a { display: block; padding: 3px 0; }
+.site-footer a:hover { color: var(--purple); }
+.site-footer .copy { grid-column: 1 / -1; margin: 6px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- 10. Toast ---------- */
+.bilig-toast-box { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, 92vw); }
+.bilig-toast {
+  padding: 12px 16px; border-radius: var(--r-sm); background: var(--surface); color: var(--ink);
+  border-left: 4px solid var(--ok); box-shadow: var(--shadow-lg); font-size: 0.9rem; animation: toastIn 0.3s var(--ease);
+}
+.bilig-toast.error { border-color: var(--bad); }
+.bilig-toast.info { border-color: var(--purple); }
+.bilig-toast.out { opacity: 0; transform: translateX(24px); transition: all 0.3s; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(24px); } }
+
+/* Дээш буцах */
+.up-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--grad); color: #fff; font-size: 1.1rem;
+  box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.3s;
+}
+.up-fab.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 11. Responsive ---------- */
+@media (max-width: 1100px) {
+  .nav-toggle {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer;
+  }
+  .main-nav {
+    position: absolute; top: 100%; left: 12px; right: 12px; flex-direction: column; align-items: stretch;
+    padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: all 0.25s;
+  }
+  .main-nav.is-open { opacity: 1; transform: none; pointer-events: auto; }
+  .main-nav a { padding: 12px 14px; border-radius: 12px; }
+}
+@media (max-width: 760px) {
+  .site-wrapper { width: calc(100% - 16px); margin: 8px auto; border-radius: 22px; }
+  .two-col { grid-template-columns: 1fr; }
+  .site-footer { grid-template-columns: 1fr; }
+  .header-actions .btn-outline, .header-actions .hide-sm { display: none; }
+  .theme-toggle .label { display: none; }
+  .theme-toggle { padding: 0 6px; }
+  .brand-text small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* «Миний про» — бүх хуудсанд толгойд байнга харагдана */
+.profile-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px;
+  background: var(--lilac); color: var(--purple); font-size: 0.86rem; font-weight: 600; white-space: nowrap; transition: background 0.2s;
+}
+.profile-btn:hover { background: var(--purple-l); color: #fff; }
+.profile-btn.is-active { background: var(--purple); color: #fff; }
+@media (max-width: 760px) { .profile-btn span { display: none; } .profile-btn { padding: 0 11px; } }
+.main-nav { flex-wrap: nowrap; gap: 2px; }
+.main-nav a { padding: 8px 11px; white-space: nowrap; }
+@media (max-width: 1240px) {
+  .nav-toggle {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer;
+  }
+  .main-nav {
+    position: absolute; top: 100%; left: 12px; right: 12px; flex-direction: column; align-items: stretch;
+    padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: all 0.25s;
+  }
+  .main-nav.is-open { opacity: 1; transform: none; pointer-events: auto; }
+  .main-nav a { padding: 12px 14px; border-radius: 12px; }
+}
+@media (max-width: 1480px) and (min-width: 1241px) { .header-actions .hide-sm { display: none; } }

@@ -1,249 +1,156 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Билиг Ус — Админ хяналтын самбар</title>
-  <link rel="stylesheet" href="./bilig-theme.css" />
-  <script src="./bilig-nav-inject.js" defer></script>
+  <title>Билэг ус — Админ хяналтын самбар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+  <!-- Theme-ийг хуудас зурагдахаас өмнө хэрэглэнэ -->
+  <script src="./assets/js/common.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <strong>Билиг Ус — Админ хяналтын самбар</strong>
-    <nav class="nav-links">
-      <a href="./index.html">Нүүр</a>
-      <a href="./filter.html">Шүүлт</a>
-      <a href="./lottery.html">Сугалаа</a>
-      <a href="./user-portal.html">Хэрэглэгч</a>
-      <a class="active" href="./admin-portal.html">Админ</a>
-      <button id="logoutBtn" type="button" class="btn btn-secondary">Гарах</button>
-    </nav>
-  </header>
+<body data-page="admin">
+  <div class="site-wrapper">
+    <!-- ===== ТОЛГОЙ ЦЭС (бүх хуудсанд ижил) ===== -->
+    <header class="site-header">
+      <a href="./index.html" class="brand" aria-label="Билэг ус — нүүр">
+        <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+        <span class="brand-text"><strong>Билэг ус</strong><small>Админ хяналтын самбар</small></span>
+      </a>
 
-  <main id="adminMain" class="container" style="display:none;">
-    <!-- 1. Ганцхан календар: Ногоон = Сольсон, Улаан = Солиогүй -->
-    <section class="glass-card" style="margin-bottom:20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <h2 style="margin:0;">Шүүлтүүр солих нэгдсэн календар</h2>
-          <p style="margin:4px 0 0; font-size:14px;">
-            <span style="color:var(--ok); font-weight:700;">■ Ногоон: Сольсон</span> ·
-            <span style="color:var(--warn); font-weight:700;">■ Улаан: Солиогүй / Хугацаатай</span>
-          </p>
+      <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+        <a href="./index.html#products" data-page="products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty" data-page="loyalty">Оноо & Купон</a>
+        <a href="./lottery.html" data-page="lottery">Сугалаа</a>
+        <a href="./filter.html" data-page="filter">Шүүлтүүр</a>
+        <a href="./index.html#about" data-page="about">Бидний тухай</a>
+        <a href="./index.html#contact" data-page="contact">Холбоо барих</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" data-theme-toggle aria-label="Dark / Light горим солих" aria-pressed="false">
+          <span class="dot" aria-hidden="true">☾</span><span class="label">Dark</span>
+        </button>
+        <a href="./user-portal.html" class="profile-btn" data-page="user" title="Миний профайл">👤 <span>Миний про</span></a>
+        <a href="./index.html#login-section" class="btn-outline btn-sm">Нэвтрэх</a>
+        <a href="./index.html#order-section" class="btn btn-sm hide-sm">Захиалах</a>
+        <button type="button" class="nav-toggle" aria-label="Цэс нээх" aria-controls="mainNav" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <main class="portal">
+      <div id="serverNotice" class="server-notice" hidden>
+        ⚠️ PHP сервер ажиллахгүй байна. Төслийн хавтаст терминал нээгээд <code>php -S localhost:8000</code> гэж ажиллуулж,
+        <code>http://localhost:8000/</code> хаягаар нээнэ үү.
+      </div>
+
+      <div id="adminMain" hidden>
+        <div class="portal-hero">
+          <div>
+            <span class="badge-pill">Админ</span>
+            <h1>Хяналтын самбар</h1>
+            <p>Шүүлтүүр солилт, хэрэглэгч, бараа, хүргэлт, хүсэлтүүд.</p>
+          </div>
+          <div class="btn-row">
+            <a href="./lottery.html?admin=1" class="btn-white">🎰 Сугалааны шагнал засах</a>
+            <button id="logoutBtn" type="button" class="btn-ghost-light">Гарах</button>
+          </div>
         </div>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <strong id="calMonthLabel"></strong>
-          <button id="adminTryBtn" type="button" class="btn">Хугацаа болсон хүмүүст мэдэгдэл илгээх (Try)</button>
+
+        <div class="kpis">
+          <div class="kpi"><small>Хэрэглэгч</small><b id="kpiUsers">0</b></div>
+          <div class="kpi due"><small>🔴 Солиогүй шүүлтүүр</small><b id="kpiDue">0</b></div>
+          <div class="kpi"><small>Захиалга</small><b id="kpiOrders">0</b></div>
+          <div class="kpi"><small>Бараа</small><b id="kpiProducts">0</b></div>
+        </div>
+
+        <!-- 1. Календарь: Ногоон = Сольсон, Улаан = Солиогүй -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Шүүлтүүр солих нэгдсэн календарь</h2>
+              <p class="legend"><span class="ok">■ Ногоон: Сольсон</span> <span class="due">■ Улаан: Солиогүй / Хугацаатай</span></p>
+            </div>
+            <div class="btn-row">
+              <button id="calPrev" type="button" class="btn-secondary btn-sm" aria-label="Өмнөх сар">‹</button>
+              <strong id="calMonthLabel"></strong>
+              <button id="calNext" type="button" class="btn-secondary btn-sm" aria-label="Дараах сар">›</button>
+              <button id="adminTryBtn" type="button" class="btn btn-sm">Хугацаа болсон хүмүүст мэдэгдэл (Try)</button>
+            </div>
+          </div>
+          <div id="adminCalendar" class="cal-grid"></div>
+        </section>
+
+        <div class="two-panels">
+          <!-- 2. Хэрэглэгчийн шүүлтүүрийн мэдээлэл -->
+          <section class="panel">
+            <div class="panel-head"><h2>Хэрэглэгчдийн шүүлтүүр</h2></div>
+            <div id="adminUsersList" class="list"></div>
+          </section>
+
+          <!-- 3. Бараа нэмэх / устгах -->
+          <section class="panel">
+            <div class="panel-head"><h2>Бараа нэмэх / устгах</h2></div>
+            <form id="addProdForm" class="form-grid">
+              <input id="pTitle" type="text" placeholder="Бүтээгдэхүүний нэр" required />
+              <input id="pPrice" type="number" placeholder="Үнэ (₮)" value="45000" required />
+              <input id="pDisc" type="number" placeholder="Хямдрал (%)" value="10" />
+              <input id="pDays" type="number" placeholder="Солих хоног" value="120" />
+              <button type="submit" class="btn">+ Нэмэх</button>
+            </form>
+            <div id="adminProductsList" class="list"></div>
+          </section>
+        </div>
+
+        <div class="two-panels">
+          <!-- 4. Захиалгын хүргэлт & хаяг -->
+          <section class="panel">
+            <div class="panel-head"><h2>Захиалгын хүргэлт & хаяг</h2></div>
+            <div id="adminOrdersList" class="list"></div>
+          </section>
+
+          <!-- 5. Хүсэлт & мэдэгдлийн лог -->
+          <section class="panel">
+            <div class="panel-head"><h2>Хүсэлтүүд</h2></div>
+            <div id="adminRequestsList" class="list"></div>
+            <h3 class="sub-title">Илгээгдсэн мэдэгдлүүд (Имэйл / Утас)</h3>
+            <div id="adminOutboxList" class="list"></div>
+          </section>
         </div>
       </div>
-      <div id="adminCalendar" class="cal-grid"></div>
-    </section>
+    </main>
 
-    <!-- 2. Хэрэглэгчийн шүүлтүүр солих мэдээлэл (Админ цонхонд тод харагдах хэсэг) -->
-    <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Хэрэглэгчдийн шүүлтүүр авсан & сольсон мэдээлэл</h2>
-      <div id="adminUsersList"></div>
-    </section>
+    <!-- ===== ХӨЛ ХЭСЭГ ===== -->
+    <footer class="site-footer">
+      <div>
+        <a href="./index.html" class="brand" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+          <span class="brand-text"><strong>Билэг ус</strong><small>Скай Импекс ХХК</small></span>
+        </a>
+        <p class="muted">БНСУ-ын ус цэвэршүүлэгч, шүүлтүүр, автомат суултуурыг 14 жил нийлүүлж байна.</p>
+      </div>
+      <div>
+        <h4>ХУУДСУУД</h4>
+        <a href="./index.html#products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty">Оноо & Купон</a>
+        <a href="./lottery.html">Сугалаа</a>
+        <a href="./filter.html">Шүүлтүүрийн хяналт</a>
+        <a href="./user-portal.html">Миний профайл</a>
+      </div>
+      <div>
+        <h4>ХОЛБОО БАРИХ</h4>
+        <a href="tel:99186600">📞 99186600 · 94956618</a>
+        <a href="./index.html#contact">📍 ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</a>
+        <a href="./admin-login.html">🛡️ Админ нэвтрэх</a>
+      </div>
+      <p class="copy">© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
+    </footer>
 
-    <!-- 3. Бараа бүтээгдэхүүн нэмэх ба устгах -->
-    <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Бараа бүтээгдэхүүн нэмэх / устгах</h2>
-      <form id="addProdForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px;">
-        <input id="pTitle" type="text" placeholder="Бүтээгдэхүүний нэр" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="pPrice" type="number" placeholder="Үнэ (₮)" value="45000" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="pDisc" type="number" placeholder="Хямдрал (%)" value="10" style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="pDays" type="number" placeholder="Солих хоног" value="120" style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <button type="submit" class="btn">+ Нэмэх</button>
-      </form>
-      <div id="adminProductsList"></div>
-    </section>
+  </div>
 
-    <!-- 4. Захиалгын хүргэлт & Хаяг -->
-    <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Захиалгын хүргэлт & Хаяг</h2>
-      <div id="adminOrdersList"></div>
-    </section>
-
-    <!-- 5. Хүсэлтүүдийн хэсэг & Илгээгдсэн мэдэгдлийн лог -->
-    <section class="glass-card">
-      <h2 style="margin-top:0;">Хүсэлтүүдийн хэсэг & Мэдэгдлийн лог</h2>
-      <div id="adminRequestsList"></div>
-      <h3 style="margin-top:16px;">Илгээгдсэн мэдэгдлүүд (Имэйл / Утас)</h3>
-      <div id="adminOutboxList"></div>
-    </section>
-  </main>
-
-  <script>
-    const API = './php-lab14/api/store_extended.php';
-    const AUTH = './php-lab14/api/auth.php';
-    let state = null;
-    const fmtMnt = (n) => Number(n || 0).toLocaleString('mn-MN') + ' ₮';
-
-    function showAdminNotice(text, isError = false) {
-      let el = document.getElementById('adminActionMsg');
-      if (!el) {
-        el = document.createElement('div');
-        el.id = 'adminActionMsg';
-        el.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,0.16);';
-        document.body.appendChild(el);
-      }
-      el.style.background = isError ? '#ffe3e3' : '#e3f6ed';
-      el.style.color = isError ? '#c92a2a' : '#1b8a5a';
-      el.textContent = text;
-    }
-
-    async function postStore(payload) {
-      const res = await fetch(API, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const text = await res.text();
-      let d;
-      try {
-        d = JSON.parse(text);
-      } catch {
-        showAdminNotice('Серверээс буруу форматтай хариу ирлээ.', true);
-        return { ok: false };
-      }
-
-      if (!res.ok || !d.ok) {
-        showAdminNotice(d.error || `Үйлдэл амжилтгүй (HTTP ${res.status})`, true);
-        if (res.status === 403) {
-          window.location.href = './admin-login.html';
-        }
-        return d;
-      }
-      state = d.state;
-      renderAll();
-      return d;
-    }
-
-    function renderCalendar() {
-      const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth();
-      document.getElementById('calMonthLabel').textContent = `${y} оны ${m + 1}-р сар`;
-      const first = new Date(y, m, 1).getDay();
-      const offset = first === 0 ? 6 : first - 1;
-      const days = new Date(y, m + 1, 0).getDate();
-      const recs = state?.filter_records || [];
-
-      let html = '';
-      for (let i = 0; i < offset; i++) html += '<div class="cal-day" style="opacity:0.35;"></div>';
-      for (let d = 1; d <= days; d++) {
-        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const dayRecs = recs.filter(r => r.next_replace_date === iso || r.purchased_at === iso);
-        let cls = 'cal-day';
-        if (dayRecs.some(r => r.status !== 'replaced')) cls += ' overdue';
-        else if (dayRecs.some(r => r.status === 'replaced')) cls += ' replaced';
-        const chips = dayRecs.map(r =>
-          `<div style="font-size:11px; margin-top:3px; font-weight:700;">${r.user_name} (${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй'})</div>`
-        ).join('');
-        html += `<div class="${cls}"><strong>${d}</strong>${chips}</div>`;
-      }
-      document.getElementById('adminCalendar').innerHTML = html;
-    }
-
-    function renderAll() {
-      if (!state) return;
-      renderCalendar();
-
-      document.getElementById('adminProductsList').innerHTML = (state.products || []).map(p => `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
-          <span><strong>${p.title}</strong> — ${fmtMnt(p.price_mnt)} (-${p.discount_percent}%)</span>
-          <button type="button" class="btn btn-secondary" onclick="postStore({action:'delete_product', id:${p.id}}).then(() => showAdminNotice('Бараа устгагдлаа.'))">Устгах</button>
-        </div>
-      `).join('');
-
-      document.getElementById('adminUsersList').innerHTML = (state.filter_records || []).map(r => {
-        const isReplaced = r.status === 'replaced';
-        const viaText = Array.isArray(r.reminded_via) && r.reminded_via.length ? r.reminded_via.join(', ') : 'Илгээгээгүй';
-        return `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
-            <div>
-              <strong>${r.user_name}</strong> (${r.phone} / ${r.email}) — <em>${r.filter_title}</em><br/>
-              <small>
-                Авсан: <strong>${r.purchased_at}</strong> · Дараагийн солих: <strong>${r.next_replace_date}</strong> · Сануулга: <strong>${viaText}</strong> ·
-                Төлөв: <strong style="color:${isReplaced ? 'var(--ok)' : 'var(--warn)'}">${isReplaced ? 'Сольсон (Ногоон)' : 'Солиогүй (Улаан)'}</strong>
-              </small>
-            </div>
-            <button type="button" class="btn" onclick="postStore({action:'toggle_replace_status', record_id:${r.id}}).then(() => showAdminNotice('Хэрэглэгчийн солих төлөв шинэчлэгдлээ.'))">
-              ${isReplaced ? 'Солиогүй болгох' : 'Сольсон болгох'}
-            </button>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('adminOrdersList').innerHTML = (state.orders || []).map(o => `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
-          <div>
-            <strong>#${o.id} ${o.customer}</strong> (${o.phone}) — Хаяг: <strong>${o.address}</strong> — ${fmtMnt(o.total_mnt)} — <em>${o.delivery_status}</em>
-          </div>
-          <button type="button" class="btn btn-secondary" onclick="postStore({action:'update_delivery', order_id:${o.id}, delivery_status:'Хүргэгдсэн'}).then(() => showAdminNotice('Хүргэлтийн төлөв шинэчлэгдлээ.'))">
-            Хүргэгдсэн болгох
-          </button>
-        </div>
-      `).join('');
-
-      document.getElementById('adminRequestsList').innerHTML = (state.requests || []).map(req => `
-        <div style="padding:6px 0; border-bottom:1px solid var(--border);">
-          <strong>${req.contact}</strong> (${req.created_at}): ${req.message}
-        </div>
-      `).join('');
-
-      document.getElementById('adminOutboxList').innerHTML = (state.notifications_outbox || []).slice(-8).reverse().map(m => `
-        <div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
-          <strong>[${m.channel} → ${m.target}]</strong> ${m.message} <small style="color:var(--muted);">(${m.sent_at})</small>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('addProdForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const d = await postStore({
-        action: 'add_product',
-        title: document.getElementById('pTitle').value.trim(),
-        price_mnt: Number(document.getElementById('pPrice').value),
-        discount_percent: Number(document.getElementById('pDisc').value),
-        interval_days: Number(document.getElementById('pDays').value),
-      });
-      if (d && d.ok) {
-        e.target.reset();
-        showAdminNotice('Шинэ бараа амжилттай нэмэгдлээ!');
-      }
-    });
-
-    document.getElementById('adminTryBtn').addEventListener('click', async () => {
-      const d = await postStore({ action: 'try_due_notifications' });
-      if (d && d.ok) {
-        showAdminNotice(`Туршилт амжилттай: ${d.dispatched_count} мэдэгдэл илгээгдлээ!`);
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await fetch(AUTH, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'logout' }),
-      });
-      window.location.href = './admin-login.html';
-    });
-
-    (async function init() {
-      const authRes = await fetch(AUTH, { credentials: 'same-origin' });
-      const authData = await authRes.json();
-      if (!authData.authenticated) {
-        window.location.href = './admin-login.html';
-        return;
-      }
-      document.getElementById('adminMain').style.display = 'block';
-      const res = await fetch(API, { credentials: 'same-origin' });
-      const d = await res.json();
-      state = d.state;
-      renderAll();
-    })();
-  </script>
+  <script src="./assets/js/pages/admin-portal.js"></script>
 </body>
 </html>

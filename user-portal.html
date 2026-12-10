@@ -1,250 +1,138 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Билиг Ус — Хэрэглэгчийн хэсэг</title>
-  <link rel="stylesheet" href="./bilig-theme.css" />
+  <title>Билэг ус — Хэрэглэгчийн хэсэг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+  <!-- Theme-ийг хуудас зурагдахаас өмнө хэрэглэнэ -->
+  <script src="./assets/js/common.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <strong>Билиг Ус — Хэрэглэгчийн хэсэг</strong>
-    <nav class="nav-links">
-      <a href="./index.html">Нүүр</a>
-      <a href="./filter.html">Шүүлт</a>
-      <a href="./lottery.html">Сугалаа</a>
-      <a class="active" href="./user-portal.html">Хэрэглэгч</a>
-      <a href="./admin-login.html">Админ нэвтрэх</a>
-    </nav>
-  </header>
+<body data-page="user">
+  <div class="site-wrapper">
+    <!-- ===== ТОЛГОЙ ЦЭС (бүх хуудсанд ижил) ===== -->
+    <header class="site-header">
+      <a href="./index.html" class="brand" aria-label="Билэг ус — нүүр">
+        <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+        <span class="brand-text"><strong>Билэг ус</strong><small>Хэрэглэгчийн хэсэг</small></span>
+      </a>
 
-  <main class="container">
-    <section class="glass-card" style="margin-bottom:20px; border-left: 6px solid var(--accent);">
-      <span class="badge-save">ОНЦГОЙ ХЯМДРАЛ & ХЭМНЭЛТ</span>
-      <h2 style="margin:8px 0 6px;">Шүүлтүүр солих багцын хэмнэлт тооцоолуур</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <label>Тоо ширхэг: <input id="promoQty" type="number" min="1" max="20" value="2" style="padding:8px; border-radius:10px; border:1px solid var(--border); width:80px;" /></label>
-        <label>Хямдралын хувь (%): <input id="promoDisc" type="number" min="0" max="70" value="15" style="padding:8px; border-radius:10px; border:1px solid var(--border); width:80px;" /></label>
-        <div id="savingsBanner" style="font-weight:700; color:var(--ok);"></div>
+      <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+        <a href="./index.html#products" data-page="products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty" data-page="loyalty">Оноо & Купон</a>
+        <a href="./lottery.html" data-page="lottery">Сугалаа</a>
+        <a href="./filter.html" data-page="filter">Шүүлтүүр</a>
+        <a href="./index.html#about" data-page="about">Бидний тухай</a>
+        <a href="./index.html#contact" data-page="contact">Холбоо барих</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" data-theme-toggle aria-label="Dark / Light горим солих" aria-pressed="false">
+          <span class="dot" aria-hidden="true">☾</span><span class="label">Dark</span>
+        </button>
+        <a href="./user-portal.html" class="profile-btn" data-page="user" title="Миний профайл">👤 <span>Миний про</span></a>
+        <a href="./index.html#login-section" class="btn-outline btn-sm">Нэвтрэх</a>
+        <a href="./index.html#order-section" class="btn btn-sm hide-sm">Захиалах</a>
+        <button type="button" class="nav-toggle" aria-label="Цэс нээх" aria-controls="mainNav" aria-expanded="false">☰</button>
       </div>
-    </section>
+    </header>
 
-    <section class="glass-card" style="margin-bottom:20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2 style="margin:0;">Шүүлтүүр ба Бүтээгдэхүүн</h2>
-        <button id="backBtn" type="button" class="btn btn-secondary">← Буцах</button>
+    <main class="portal">
+      <div class="portal-hero">
+        <div>
+          <span class="badge-pill">Миний профайл</span>
+          <h1>Хэрэглэгчийн хэсэг</h1>
+          <p>Шүүлтүүрийн хэмнэлт, хадгалсан бараа, солих хугацаа ба сануулгаа нэг дороос.</p>
+        </div>
+        <div class="btn-row">
+          <a href="./filter.html" class="btn-white">Шүүлтүүрийн хяналт</a>
+          <button id="backBtn" type="button" class="btn-ghost-light">← Буцах</button>
+        </div>
       </div>
-      <div id="productsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:16px;"></div>
-    </section>
-
-    <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Хадгалсан бүтээгдэхүүн (<span id="savedCount">0</span>)</h2>
-      <div id="savedProductsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;"></div>
-    </section>
-
-    <section class="glass-card" style="margin-bottom:20px;">
-      <h2 style="margin-top:0;">Хугацаа шалгах & Сануулга турших (Нэвтрэхгүйгээр)</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <input id="lookupInput" type="text" placeholder="Утас (99112233) эсвэл имэйл..." style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); min-width:220px;" />
-        <button id="lookupBtn" type="button" class="btn">Хугацаа харах</button>
-        <button id="showAllBtn" type="button" class="btn btn-secondary">Бүгдийг харах</button>
-        <button id="tryDueBtn" type="button" class="btn">Хугацаа болсон хүмүүст мэдэгдэл илгээх (Try)</button>
+      <div id="serverNotice" class="server-notice" hidden>
+        ⚠️ PHP сервер ажиллахгүй байна. Төслийн хавтаст терминал нээгээд <code>php -S localhost:8000</code> гэж ажиллуулж,
+        <code>http://localhost:8000/</code> хаягаар нээнэ үү.
       </div>
-      <div id="reminderRecords"></div>
-      <h3 style="margin-top:18px;">Илгээгдсэн мэдэгдлүүдийн түүх (Имэйл / Утас)</h3>
-      <div id="outboxList"></div>
-    </section>
 
-    <section class="glass-card">
-      <h2 style="margin-top:0;">Захиалах & Хугацаа бүртгэх</h2>
-      <form id="orderForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
-        <input id="custName" type="text" placeholder="Таны нэр" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="custPhone" type="text" placeholder="Утас" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="custEmail" type="email" placeholder="Имэйл" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <input id="custAddr" type="text" placeholder="Хүргэлтийн хаяг" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <select id="custProductSelect" style="padding:10px; border-radius:10px; border:1px solid var(--border);"></select>
-        <button type="submit" class="btn">Захиалах</button>
-      </form>
-      <div id="orderStatusMsg" style="margin-top:10px; font-weight:600; color:var(--ok);"></div>
-    </section>
-  </main>
+      <section class="panel accent-panel">
+        <span class="badge-save">Онцгой хямдрал & хэмнэлт</span>
+        <h2>Шүүлтүүр солих багцын хэмнэлт тооцоолуур</h2>
+        <div class="toolbar-row">
+          <label class="inline-field">Тоо ширхэг <input id="promoQty" type="number" min="1" max="20" value="2" /></label>
+          <label class="inline-field">Хямдралын хувь (%) <input id="promoDisc" type="number" min="0" max="70" value="15" /></label>
+          <div id="savingsBanner" class="savings"></div>
+        </div>
+      </section>
 
-  <script>
-    const API = './php-lab14/api/store_extended.php';
-    const SAVED_KEY = 'bilig_saved_products_v1';
-    let state = null;
-    const fmtMnt = (n) => Number(n || 0).toLocaleString('mn-MN') + ' ₮';
+      <section class="panel">
+        <div class="panel-head"><h2>Шүүлтүүр ба бүтээгдэхүүн</h2></div>
+        <div id="productsGrid" class="tile-grid"></div>
+      </section>
 
-    function getSavedIds() {
-      try {
-        const d = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
-        return Array.isArray(d) ? d.map(Number) : [];
-      } catch { return []; }
-    }
+      <section class="panel">
+        <div class="panel-head"><h2>Хадгалсан бүтээгдэхүүн (<span id="savedCount">0</span>)</h2></div>
+        <div id="savedProductsList" class="tile-grid sm"></div>
+      </section>
 
-    function toggleSave(id) {
-      const n = Number(id);
-      const arr = getSavedIds();
-      const idx = arr.indexOf(n);
-      if (idx >= 0) arr.splice(idx, 1); else arr.push(n);
-      localStorage.setItem(SAVED_KEY, JSON.stringify(arr));
-      renderProducts();
-      renderSaved();
-    }
+      <section class="panel">
+        <div class="panel-head"><h2>Хугацаа шалгах & сануулга турших</h2><span class="muted">Нэвтрэхгүйгээр</span></div>
+        <div class="toolbar-row">
+          <input id="lookupInput" type="text" placeholder="Утас (99112233) эсвэл имэйл..." />
+          <button id="lookupBtn" type="button" class="btn btn-sm">Хугацаа харах</button>
+          <button id="showAllBtn" type="button" class="btn-secondary btn-sm">Бүгдийг харах</button>
+          <button id="tryDueBtn" type="button" class="btn-soft btn-sm">Хугацаа болсон хүмүүст мэдэгдэл (Try)</button>
+        </div>
+        <div id="reminderRecords" class="list"></div>
+        <h3 class="sub-title">Илгээгдсэн мэдэгдлүүд (Имэйл / Утас)</h3>
+        <div id="outboxList" class="list"></div>
+      </section>
 
-    function updateSavings() {
-      const qty = Math.max(1, Number(document.getElementById('promoQty').value || 1));
-      const disc = Math.min(80, Math.max(0, Number(document.getElementById('promoDisc').value || 0)));
-      const unit = state?.products?.[0]?.price_mnt || 85000;
-      const total = unit * qty;
-      const saved = Math.round(total * disc / 100);
-      document.getElementById('savingsBanner').textContent =
-        `Үндсэн: ${fmtMnt(total)} → Хямдарсан: ${fmtMnt(total - saved)} (${fmtMnt(saved)} хэмнэлт)`;
-    }
+      <section class="panel">
+        <div class="panel-head"><h2>Захиалах & хугацаа бүртгэх</h2></div>
+        <form id="orderForm" class="form-grid">
+          <input id="custName" type="text" placeholder="Таны нэр" required />
+          <input id="custPhone" type="text" placeholder="Утас" required />
+          <input id="custEmail" type="email" placeholder="Имэйл" required />
+          <input id="custAddr" type="text" placeholder="Хүргэлтийн хаяг" required />
+          <select id="custProductSelect" aria-label="Бүтээгдэхүүн"></select>
+          <button type="submit" class="btn">Захиалах</button>
+        </form>
+        <p id="orderStatusMsg" class="form-note ok"></p>
+      </section>
+    </main>
 
-    function renderProducts() {
-      const saved = getSavedIds();
-      const prods = state?.products || [];
-      document.getElementById('custProductSelect').innerHTML =
-        prods.map(p => `<option value="${p.id}">${p.title} (${fmtMnt(p.price_mnt)})</option>`).join('');
+    <!-- ===== ХӨЛ ХЭСЭГ ===== -->
+    <footer class="site-footer">
+      <div>
+        <a href="./index.html" class="brand" style="margin-bottom:10px">
+          <span class="brand-mark" aria-hidden="true"><span>💧</span></span>
+          <span class="brand-text"><strong>Билэг ус</strong><small>Скай Импекс ХХК</small></span>
+        </a>
+        <p class="muted">БНСУ-ын ус цэвэршүүлэгч, шүүлтүүр, автомат суултуурыг 14 жил нийлүүлж байна.</p>
+      </div>
+      <div>
+        <h4>ХУУДСУУД</h4>
+        <a href="./index.html#products">Бүтээгдэхүүн</a>
+        <a href="./index.html#loyalty">Оноо & Купон</a>
+        <a href="./lottery.html">Сугалаа</a>
+        <a href="./filter.html">Шүүлтүүрийн хяналт</a>
+        <a href="./user-portal.html">Миний профайл</a>
+      </div>
+      <div>
+        <h4>ХОЛБОО БАРИХ</h4>
+        <a href="tel:99186600">📞 99186600 · 94956618</a>
+        <a href="./index.html#contact">📍 ХУД, 120 мянгат, Цэнгэлдэх хотхон, 207-р байр 14 тоот</a>
+        <a href="./admin-login.html">🛡️ Админ нэвтрэх</a>
+      </div>
+      <p class="copy">© 2026 Билэг ус. Бүх эрх хамгаалагдсан.</p>
+    </footer>
 
-      document.getElementById('productsGrid').innerHTML = prods.map(p => {
-        const finalP = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
-        const savedP = Number(p.price_mnt) - finalP;
-        const isSaved = saved.includes(Number(p.id));
-        return `
-          <div class="glass-card" style="padding:14px;">
-            <span class="badge-save">-${p.discount_percent}% · ${fmtMnt(savedP)} хэмнэнэ</span>
-            <h3 style="margin:8px 0 4px;">${p.title}</h3>
-            <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">${p.description}</p>
-            <p style="margin:0 0 12px; font-weight:700;">${fmtMnt(finalP)}</p>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn" onclick="orderProduct(${p.id})">Захиалах</button>
-              <button type="button" class="btn btn-secondary" onclick="toggleSave(${p.id})">${isSaved ? '✓ Хадгалсан' : 'Хадгалах'}</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+  </div>
 
-    function renderSaved() {
-      const saved = getSavedIds();
-      const items = (state?.products || []).filter(p => saved.includes(Number(p.id)));
-      document.getElementById('savedCount').textContent = String(items.length);
-      document.getElementById('savedProductsList').innerHTML = items.length === 0
-        ? '<p style="color:var(--muted);">Хадгалсан бүтээгдэхүүн алга.</p>'
-        : items.map(p => `
-          <div class="glass-card" style="padding:12px;">
-            <strong>${p.title}</strong>
-            <div style="margin:6px 0; font-weight:700;">${fmtMnt(p.price_mnt)}</div>
-            <button type="button" class="btn btn-secondary" onclick="toggleSave(${p.id})">Хасах</button>
-          </div>
-        `).join('');
-    }
-
-    function renderRecords(recs) {
-      document.getElementById('reminderRecords').innerHTML = (!recs || recs.length === 0)
-        ? '<p style="color:var(--muted);">Бүртгэл олдсонгүй.</p>'
-        : recs.map(r => `
-          <div class="glass-card" style="padding:12px; margin-bottom:10px;">
-            <strong>${r.user_name} — ${r.filter_title}</strong>
-            <span style="margin-left:10px; font-weight:700; color:${r.status === 'replaced' ? 'var(--ok)' : 'var(--warn)'}">
-              (${r.status === 'replaced' ? 'Сольсон' : 'Солиогүй / Хугацаатай'})
-            </span>
-            <div style="margin:6px 0; font-size:14px; color:var(--muted);">
-              Авсан: ${r.purchased_at} | Солих өдөр: <strong>${r.next_replace_date}</strong> | Утас: ${r.phone} | Имэйл: ${r.email}
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn" onclick="sendOne(${r.id}, 'email')">Имэйл илгээх</button>
-              <button type="button" class="btn" onclick="sendOne(${r.id}, 'phone')">Утас илгээх</button>
-            </div>
-          </div>
-        `).join('');
-    }
-
-    function renderOutbox() {
-      const box = state?.notifications_outbox || [];
-      document.getElementById('outboxList').innerHTML = box.length === 0
-        ? '<p style="color:var(--muted);">Мэдэгдэл илгээгдээгүй байна.</p>'
-        : [...box].reverse().map(m => `
-          <div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:14px;">
-            <strong>[${m.channel.toUpperCase()} → ${m.target}]</strong> ${m.message} <small style="color:var(--muted);">(${m.sent_at})</small>
-          </div>
-        `).join('');
-    }
-
-    async function postJson(payload) {
-      const res = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      return res.json();
-    }
-
-    async function sendOne(recordId, channel) {
-      const d = await postJson({ action: 'send_reminder', record_id: recordId, channel });
-      if (d.ok) { state = d.state; renderRecords(state.filter_records); renderOutbox(); }
-    }
-
-    async function orderProduct(pid) {
-      const p = (state?.products || []).find(x => Number(x.id) === Number(pid));
-      if (!p) return;
-      const finalP = Math.round(Number(p.price_mnt) * (100 - Number(p.discount_percent || 0)) / 100);
-      const d = await postJson({
-        action: 'purchase_filter',
-        user_name: document.getElementById('custName').value || 'Зочин хэрэглэгч',
-        phone: document.getElementById('custPhone').value || '99112233',
-        email: document.getElementById('custEmail').value || 'guest@example.mn',
-        address: document.getElementById('custAddr').value || 'Улаанбаатар хот',
-        filter_title: p.title,
-        interval_days: p.interval_days || 120,
-        total_mnt: finalP,
-      });
-      if (d.ok) {
-        state = d.state;
-        renderRecords(state.filter_records);
-        renderOutbox();
-        document.getElementById('orderStatusMsg').textContent = `"${p.title}" захиалга амжилттай бүртгэгдлээ.`;
-      }
-    }
-
-    document.getElementById('tryDueBtn').addEventListener('click', async () => {
-      const d = await postJson({ action: 'try_due_notifications' });
-      if (d.ok) {
-        state = d.state;
-        renderRecords(state.filter_records);
-        renderOutbox();
-        alert(`Туршилт амжилттай: ${d.dispatched_count} мэдэгдэл илгээгдлээ!`);
-      }
-    });
-
-    document.getElementById('lookupBtn').addEventListener('click', async () => {
-      const q = document.getElementById('lookupInput').value.trim();
-      const res = await fetch(`${API}?lookup=${encodeURIComponent(q)}`);
-      const d = await res.json();
-      if (d.ok) renderRecords(d.records);
-    });
-
-    document.getElementById('showAllBtn').addEventListener('click', () => renderRecords(state?.filter_records || []));
-    document.getElementById('backBtn').addEventListener('click', () => window.history.length > 1 ? window.history.back() : (window.location.href = './index.html'));
-    document.getElementById('promoQty').addEventListener('input', updateSavings);
-    document.getElementById('promoDisc').addEventListener('input', updateSavings);
-    document.getElementById('orderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await orderProduct(Number(document.getElementById('custProductSelect').value));
-    });
-
-    (async function init() {
-      const res = await fetch(API);
-      const d = await res.json();
-      state = d.state;
-      renderProducts();
-      renderSaved();
-      renderRecords(state.filter_records);
-      renderOutbox();
-      updateSavings();
-    })();
-  </script>
+  <script src="./assets/js/pages/user-portal.js"></script>
 </body>
 </html>
