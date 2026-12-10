@@ -240,4 +240,52 @@
     injectTopNav();
     injectQuickWidget();
   });
+  function injectAdminLoginButtonBesideAuthTabs() {
+  if (document.getElementById('biligAdminTabBtn')) return;
+
+  const allButtons = Array.from(document.querySelectorAll('button, a'));
+  const loginTab = allButtons.find((el) =>
+    (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Нэвтрэх')
+  );
+  const registerTab = allButtons.find((el) =>
+    (el.textContent || '').replace(/\s+/g, ' ').trim().includes('Бүртгүүлэх')
+  );
+
+  const adminBtn = document.createElement('button');
+  adminBtn.id = 'biligAdminTabBtn';
+  adminBtn.type = 'button';
+  adminBtn.textContent = '🛡️ Админаар нэвтрэх';
+  adminBtn.style.cssText = [
+    'padding:12px 18px',
+    'border-radius:14px',
+    'border:1px solid rgba(236,72,153,0.45)',
+    'background:linear-gradient(135deg,#ec4899,#8b5cf6)',
+    'color:#ffffff',
+    'font-weight:700',
+    'font-size:14px',
+    'cursor:pointer',
+    'white-space:nowrap',
+    'box-shadow:0 6px 20px rgba(236,72,153,0.28)',
+    'transition:transform 0.15s ease,opacity 0.2s ease'
+  ].join(';');
+
+  adminBtn.addEventListener('click', () => {
+    window.location.href = './admin-login.html';
+  });
+
+  if (registerTab && registerTab.parentElement) {
+    const parent = registerTab.parentElement;
+    parent.style.display = 'flex';
+    parent.style.flexWrap = 'wrap';
+    parent.style.gap = '10px';
+    parent.style.alignItems = 'center';
+    registerTab.insertAdjacentElement('afterend', adminBtn);
+  } else if (loginTab && loginTab.parentElement) {
+    loginTab.insertAdjacentElement('afterend', adminBtn);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  injectAdminLoginButtonBesideAuthTabs();
+});
 })();
