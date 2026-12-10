@@ -1,9 +1,17 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
@@ -119,7 +127,7 @@ function mutate_state(string $dbFile, string $lockFile, callable $fn): array
     $fp = fopen($lockFile, 'c+');
     if ($fp === false) {
         http_response_code(500);
-        echo json_encode(['ok' => false, 'error' => 'Lock file failed']);
+        echo json_encode(['ok' => false, 'error' => 'Lock file failed'], JSON_UNESCAPED_UNICODE);
         exit;
     }
     flock($fp, LOCK_EX);
@@ -167,7 +175,7 @@ if ($method === 'GET') {
 }
 
 $input = json_decode((string)file_get_contents('php://input'), true);
-if (!is_array($input)) {
+if (!is_array($input) || empty($input)) {
     $input = $_POST;
 }
 $action = (string)($input['action'] ?? '');
@@ -187,7 +195,8 @@ $state = mutate_state($dbFile, $lockFile, function (array $s) use ($action, $inp
     $s['notifications_outbox'] = $s['notifications_outbox'] ?? [];
 
     if ($action === 'add_product') {
-        $nextId = (max(array_column($s['products'], 'id') ?: [0])) + 1;
+        $ids = array_map('intval', array_column($s['products'], 'id'));
+        $nextId = (empty($ids) ? 0 : max($ids)) + 1;
         $s['products'][] = [
             'id' => $nextId,
             'title' => trim((string)($input['title'] ?? 'Шинэ шүүлтүүр')),
@@ -203,7 +212,9 @@ $state = mutate_state($dbFile, $lockFile, function (array $s) use ($action, $inp
         $days = max(15, (int)($input['interval_days'] ?? 120));
         $today = date('Y-m-d');
         $nextDate = date('Y-m-d', strtotime("+{$days} days"));
-        $nextId = (max(array_column($s['filter_records'], 'id') ?: [100])) + 1;
+        $recIds = array_map('intval', array_column($s['filter_records'], 'id'));
+        $nextId = (empty($recIds) ? 100 : max($recIds)) + 1;
+
         $userName = trim((string)($input['user_name'] ?? 'Зочин хэрэглэгч'));
         $phone = trim((string)($input['phone'] ?? '99112233'));
         $email = trim((string)($input['email'] ?? 'guest@example.mn'));
@@ -221,7 +232,8 @@ $state = mutate_state($dbFile, $lockFile, function (array $s) use ($action, $inp
             'reminded_via' => [],
         ];
 
-        $oid = (max(array_column($s['orders'], 'id') ?: [500])) + 1;
+        $ordIds = array_map('intval', array_column($s['orders'], 'id'));
+        $oid = (empty($ordIds) ? 500 : max($ordIds)) + 1;
         $s['orders'][] = [
             'id' => $oid,
             'customer' => $userName,
@@ -287,7 +299,7 @@ $state = mutate_state($dbFile, $lockFile, function (array $s) use ($action, $inp
         unset($r);
     } elseif ($action === 'update_delivery') {
         $oid = (int)($input['order_id'] ?? 0);
-        $st = trim((string)($input['delivery_status'] ?? 'Хүргэлтэд гарсан'));
+        $st = trim((string)($input['delivery_status'] ?? 'Хүргэгдсэн'));
         foreach ($s['orders'] as &$o) {
             if ((int)$o['id'] === $oid) {
                 $o['delivery_status'] = $st;
@@ -295,7 +307,8 @@ $state = mutate_state($dbFile, $lockFile, function (array $s) use ($action, $inp
         }
         unset($o);
     } elseif ($action === 'add_request') {
-        $rid = (max(array_column($s['requests'], 'id') ?: [700])) + 1;
+        $reqIds = array_map('intval', array_column($s['requests'], 'id'));
+        $rid = (empty($reqIds) ? 700 : max($reqIds)) + 1;
         $s['requests'][] = [
             'id' => $rid,
             'contact' => trim((string)($input['contact'] ?? '')),

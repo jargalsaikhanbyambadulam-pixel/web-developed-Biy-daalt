@@ -19,33 +19,41 @@
   <main class="container" style="max-width:480px;">
     <section class="glass-card">
       <h2 style="margin-top:0;">Админ эрхээр нэвтрэх</h2>
-      <p style="color:var(--muted);">Тестийн эрх: <strong>admin</strong> / <strong>bilig2026</strong></p>
+      <p style="color:var(--muted);">Нэвтрэх нэр: <strong>admin</strong> · Нууц үг: <strong>bilig2026</strong></p>
       <form id="loginForm" style="display:grid; gap:12px;">
         <input id="username" type="text" placeholder="Нэвтрэх нэр" value="admin" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
         <input id="password" type="password" placeholder="Нууц үг" value="bilig2026" required style="padding:10px; border-radius:10px; border:1px solid var(--border);" />
-        <button type="submit" class="btn">Нэвтрэх</button>
+        <button id="loginBtn" type="submit" class="btn">Нэвтрэх</button>
       </form>
       <div id="loginMsg" style="margin-top:12px; font-weight:600; color:var(--warn);"></div>
     </section>
   </main>
 
   <script>
+    const msgEl = document.getElementById('loginMsg');
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const res = await fetch('./php-lab14/api/auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'login',
-          username: document.getElementById('username').value,
-          password: document.getElementById('password').value,
-        }),
-      });
-      const data = await res.json();
-      if (data.ok && data.authenticated) {
-        window.location.href = './admin-portal.html';
-      } else {
-        document.getElementById('loginMsg').textContent = data.error || 'Нэвтэрч чадсангүй.';
+      msgEl.textContent = '';
+      try {
+        const res = await fetch('./php-lab14/api/auth.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'login',
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (res.ok && data.ok && data.authenticated) {
+          window.location.href = './admin-portal.html';
+        } else {
+          msgEl.textContent = data.error || `Нэвтэрч чадсангүй (HTTP ${res.status}).`;
+        }
+      } catch (err) {
+        msgEl.textContent = 'Холболтын алдаа: ' + err.message;
       }
     });
   </script>
